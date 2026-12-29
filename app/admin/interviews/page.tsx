@@ -212,12 +212,12 @@ export default function AdminInterviewsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">AI Interview Monitor</h1>
-          <p className="text-slate-400">Oversee all AI-driven candidate interviews grouped by role</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-1">AI Interview Monitor</h1>
+          <p className="text-slate-500 dark:text-slate-400">Oversee all AI-driven candidate interviews grouped by role</p>
         </div>
         <button
           onClick={() => fetchInterviews()}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all font-medium self-start sm:self-center"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-all font-medium self-start sm:self-center shadow-sm cursor-pointer"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
           Refresh
@@ -225,31 +225,31 @@ export default function AdminInterviewsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between">
+      <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between shadow-sm">
         <div className="flex flex-1 flex-col sm:flex-row gap-4">
           <div className="relative flex-1 max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-slate-500" />
+              <Search className="h-4 w-4 text-slate-400 dark:text-slate-500" />
             </div>
             <input
               type="text"
               placeholder="Search by candidate name or job title..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="block w-full pl-10 pr-3 py-2.5 border border-slate-800 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 sm:text-sm transition-all"
+              className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 sm:text-sm transition-all"
             />
           </div>
           <div className="relative w-full sm:w-56">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="block w-full pl-3 pr-10 py-2.5 border border-slate-800 rounded-xl bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:text-sm appearance-none transition-all"
+              className="block w-full pl-3 pr-10 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:text-sm appearance-none transition-all"
             >
-              <option value="all">All Sessions</option>
-              <option value="pending">Pending</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="expired">Expired</option>
+              <option value="all" className="bg-white dark:bg-slate-950">All Sessions</option>
+              <option value="pending" className="bg-white dark:bg-slate-950">Pending</option>
+              <option value="in_progress" className="bg-white dark:bg-slate-950">In Progress</option>
+              <option value="completed" className="bg-white dark:bg-slate-950">Completed</option>
+              <option value="expired" className="bg-white dark:bg-slate-950">Expired</option>
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-slate-400">
               <Filter className="h-4 w-4" />
@@ -262,22 +262,22 @@ export default function AdminInterviewsPage() {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 animate-pulse">
+            <div key={i} className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 animate-pulse">
               <div className="flex items-center justify-between">
                 <div className="space-y-2 flex-1">
-                  <div className="h-6 bg-slate-800 rounded-lg w-1/3"></div>
-                  <div className="h-4 bg-slate-800 rounded-lg w-1/4"></div>
+                  <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded-lg w-1/3"></div>
+                  <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-1/4"></div>
                 </div>
-                <div className="h-8 bg-slate-800 rounded-lg w-20"></div>
+                <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded-lg w-20"></div>
               </div>
             </div>
           ))}
         </div>
       ) : groupedJobs.length === 0 ? (
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-12 text-center text-slate-400 shadow-xl">
-          <FolderOpen className="w-14 h-14 text-slate-700 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-white mb-2">No interviews matched</h3>
-          <p className="max-w-md mx-auto text-sm text-slate-400">
+        <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center text-slate-400 shadow-sm">
+          <FolderOpen className="w-14 h-14 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">No interviews matched</h3>
+          <p className="max-w-md mx-auto text-sm text-slate-500 dark:text-slate-400">
             No interview sessions were found matching your current search or status filter. Try clearing filters or resetting the status criteria.
           </p>
         </div>
@@ -288,34 +288,34 @@ export default function AdminInterviewsPage() {
             return (
               <div
                 key={group.jobId}
-                className="bg-slate-900/30 backdrop-blur-xl border border-slate-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:border-slate-700/80"
+                className="bg-white dark:bg-slate-900/30 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm transition-all duration-300 hover:border-slate-300 dark:hover:border-slate-700/80"
               >
                 {/* Job Group Header */}
                 <button
                   onClick={() => toggleJobExpanded(group.jobId)}
-                  className="w-full flex items-center justify-between p-5 text-left border-b border-slate-800/50 bg-slate-900/50 hover:bg-slate-900/80 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-5 text-left border-b border-slate-200 dark:border-slate-800/50 bg-slate-50/60 dark:bg-slate-900/50 hover:bg-slate-100/60 dark:hover:bg-slate-900/80 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 text-cyan-400 hidden sm:block shrink-0">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 hidden sm:block shrink-0">
                       <Building className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="text-lg font-bold text-white tracking-tight truncate pr-2">
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate pr-2">
                         {group.title}
                       </h2>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        Employer: <span className="text-cyan-400 font-medium">{group.sessions[0] ? getEmployerEmail(group.sessions[0]) : "employer@workswipe.com"}</span>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        Employer: <span className="text-cyan-600 dark:text-cyan-400 font-medium">{group.sessions[0] ? getEmployerEmail(group.sessions[0]) : "employer@workswipe.com"}</span>
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20">
                       {group.sessions.length} {group.sessions.length === 1 ? "Session" : "Sessions"}
                     </span>
                     {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-slate-400" />
+                      <ChevronUp className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-slate-400" />
+                      <ChevronDown className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                     )}
                   </div>
                 </button>
@@ -330,10 +330,10 @@ export default function AdminInterviewsPage() {
                       transition={{ duration: 0.25, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="overflow-x-auto border-t border-slate-800/40">
+                      <div className="overflow-x-auto border-t border-slate-200 dark:border-slate-800/40">
                         <table className="w-full text-left border-collapse">
                           <thead>
-                            <tr className="bg-slate-950/40 border-b border-slate-800/80 text-slate-400 text-xs uppercase tracking-wider font-semibold">
+                            <tr className="bg-slate-50/80 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800/80 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold">
                               <th className="px-6 py-3.5">Candidate</th>
                               <th className="px-6 py-3.5">Education & Exp</th>
                               <th className="px-6 py-3.5">Status</th>
@@ -342,7 +342,7 @@ export default function AdminInterviewsPage() {
                               <th className="px-6 py-3.5 text-right">Action</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800/40 bg-slate-950/10">
+                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40 bg-white/40 dark:bg-slate-950/10">
                             {group.sessions.map((session) => {
                               const candidateName = session.profile_id
                                 ? `${session.profile_id.first_name} ${session.profile_id.last_name}`
@@ -351,17 +351,17 @@ export default function AdminInterviewsPage() {
                               const hasVoiceAnswer = session.answers?.some(a => a.audio_url);
 
                               return (
-                                <tr key={session._id} className="hover:bg-slate-900/40 transition-colors group">
+                                <tr key={session._id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition-colors group">
                                   <td className="px-6 py-4">
                                     <div className="flex items-center gap-3">
-                                      <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                                        <User className="w-4 h-4 text-slate-400" />
+                                      <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                                        <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                       </div>
-                                      <div className="font-semibold text-white group-hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                                      <div className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                                         {candidateName}
                                         {session.candidate_id.is_rolr_verified && (
                                           <span title="Verified by Admin" className="shrink-0 flex items-center">
-                                            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                                            <CheckCircle className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                                           </span>
                                         )}
                                       </div>
@@ -370,7 +370,7 @@ export default function AdminInterviewsPage() {
                                   <td className="px-6 py-4">
                                     {session.profile_id ? (
                                       <>
-                                        <div className="text-sm text-slate-300 font-medium">
+                                        <div className="text-sm text-slate-700 dark:text-slate-300 font-medium">
                                           {session.profile_id.education_level}
                                         </div>
                                         <div className="text-xs text-slate-500 mt-0.5">
@@ -398,27 +398,27 @@ export default function AdminInterviewsPage() {
                                     )}
                                   </td>
                                   <td className="px-6 py-4">
-                                    <div className="text-xs text-slate-300 flex items-center gap-1">
-                                      <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                                    <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                                      <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                                       {formatDate(session.created_at)}
                                     </div>
                                     {hasVoiceAnswer && (
-                                      <div className="text-[10px] text-cyan-400 flex items-center gap-0.5 mt-1 font-semibold">
-                                        <Volume2 className="w-3 h-3" /> Voice Response Included
+                                      <div className="text-[10px] text-cyan-600 dark:text-cyan-400 flex items-center gap-0.5 mt-1 font-semibold">
+                                        <Volume2 className="w-3 h-3 animate-pulse" /> Voice Response Included
                                       </div>
                                     )}
                                   </td>
                                   <td className="px-6 py-4 text-right">
                                     {session.is_verified &&
                                       <button
-                                        className="px-3.5 mr-1 py-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:text-white  border--500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
+                                        className="px-3.5 mr-1 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
                                       >
                                         verified
                                       </button>
                                     }
                                     <button
                                       onClick={() => setSelectedSession(session)}
-                                      className="px-3.5 py-1.5 text-xs font-semibold text-cyan-400 hover:text-white bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
+                                      className="px-3.5 py-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-white bg-cyan-50 dark:bg-cyan-500/10 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 border border-cyan-200 dark:border-cyan-500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
                                     >
                                       Review AI Feedback
                                       <ArrowRight className="w-3 h-3" />
@@ -441,26 +441,26 @@ export default function AdminInterviewsPage() {
 
       {/* Pagination Controls */}
       {pagination.pages > 1 && (
-        <div className="flex items-center justify-between bg-slate-900/40 border border-slate-800 rounded-2xl p-4 mt-6">
-          <div className="text-xs text-slate-400">
-            Showing <span className="font-semibold text-white">{sessions.length}</span> of{" "}
-            <span className="font-semibold text-white">{pagination.total}</span> interviews
+        <div className="flex items-center justify-between bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mt-6 shadow-sm">
+          <div className="text-xs text-slate-500 dark:text-slate-400">
+            Showing <span className="font-semibold text-slate-900 dark:text-white">{sessions.length}</span> of{" "}
+            <span className="font-semibold text-slate-900 dark:text-white">{pagination.total}</span> interviews
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => handlePageChange(pagination.page - 1)}
               disabled={pagination.page === 1 || isLoading}
-              className="p-2 border border-slate-800 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
+              className="p-2 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs text-slate-300 font-semibold px-2">
+            <span className="text-xs text-slate-700 dark:text-slate-300 font-semibold px-2">
               Page {pagination.page} of {pagination.pages}
             </span>
             <button
               onClick={() => handlePageChange(pagination.page + 1)}
               disabled={pagination.page === pagination.pages || isLoading}
-              className="p-2 border border-slate-800 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
+              className="p-2 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -537,7 +537,7 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/75 backdrop-blur-md z-[60]"
+        className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-md z-[60]"
         onClick={onClose}
       />
 
@@ -548,31 +548,31 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 30 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
         >
           {/* Header */}
-          <div className="border-b border-slate-800/80 p-6 bg-slate-950/40 relative">
+          <div className="border-b border-slate-200 dark:border-slate-800/80 p-6 bg-slate-50 dark:bg-slate-950/40 relative">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-cyan-400">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-cyan-600 dark:text-cyan-400">
                   AI Interview Feedback Report
                 </span>
-                <h2 className="text-2xl font-bold text-white mt-1 flex items-center gap-2.5">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2.5">
                   {candidateName}
                 </h2>
 
                 <div className="flex flex-wrap items-center gap-4 mt-3">
-                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                     <Building className="w-3.5 h-3.5" />
                     <span>{session.job_id?.title || "General Interview"}</span>
                   </div>
-                  <div className="h-3 w-px bg-slate-800 hidden sm:block"></div>
+                  <div className="h-3 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
                   <div className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getBadgeStyles(session.status)}`}>
                     <span className="capitalize">{session.status.replace("_", " ")}</span>
                   </div>
                   {session.overall_score !== undefined && (
                     <>
-                      <div className="h-3 w-px bg-slate-800 hidden sm:block"></div>
+                      <div className="h-3 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
                       <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${getScoreColor(session.overall_score)}`}>
                         <Award className="w-3.5 h-3.5 text-current" />
                         Overall Score: {session.overall_score}/10
@@ -581,8 +581,8 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
                   )}
                   {session.is_verified && (
                     <>
-                      <div className="h-3 w-px bg-slate-800 hidden sm:block"></div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                      <div className="h-3 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                         <CheckCircle className="w-3.5 h-3.5 shrink-0" />
                         Verified
                       </span>
@@ -592,7 +592,7 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-850 hover:border-slate-700 transition-all cursor-pointer"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-850 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -600,23 +600,23 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
           </div>
 
           {/* Scrollable Content */}
-          <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-900/10">
+          <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-50/50 dark:bg-slate-900/10">
             {/* Candidate Profile Details Card */}
             {session.profile_id && (
-              <div className="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5">
-                <h3 className="text-sm uppercase font-bold text-slate-400 tracking-wider mb-3 flex items-center gap-2">
-                  <User className="w-4 h-4 text-cyan-400" /> Candidate Profile Summary
+              <div className="bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
+                <h3 className="text-sm uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider mb-3 flex items-center gap-2">
+                  <User className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> Candidate Profile Summary
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-slate-900/50 border border-slate-800/60 rounded-xl p-3.5">
+                  <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/60 rounded-xl p-3.5">
                     <span className="text-xs text-slate-500 block">Education Credentials</span>
-                    <span className="text-sm font-semibold text-white mt-1 block">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white mt-1 block">
                       {session.profile_id.education_level}
                     </span>
                   </div>
-                  <div className="bg-slate-900/50 border border-slate-800/60 rounded-xl p-3.5">
+                  <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/60 rounded-xl p-3.5">
                     <span className="text-xs text-slate-500 block">Experience Level</span>
-                    <span className="text-sm font-semibold text-white mt-1 block">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white mt-1 block">
                       {session.profile_id.experience_years} Years Professional Experience
                     </span>
                   </div>
@@ -628,7 +628,7 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
                     {session.profile_id.skills.map((skill, index) => (
                       <span
                         key={index}
-                        className="px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-lg text-xs font-semibold"
+                        className="px-2.5 py-1 bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20 rounded-lg text-xs font-semibold"
                       >
                         {skill}
                       </span>
@@ -640,20 +640,20 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
 
             {/* Timeline Statistics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 p-4 bg-slate-950/20 border border-slate-850 rounded-xl">
-                <Clock className="w-5 h-5 text-slate-500 shrink-0" />
+              <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-950/20 border border-slate-200 dark:border-slate-850 rounded-xl shadow-sm">
+                <Clock className="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0" />
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Session Started</p>
-                  <p className="text-sm font-medium text-slate-200 mt-0.5">
+                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">
                     {formatDateWithTime(session.started_at)}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-4 bg-slate-950/20 border border-slate-850 rounded-xl">
-                <CheckCircle className="w-5 h-5 text-slate-500 shrink-0" />
+              <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-950/20 border border-slate-200 dark:border-slate-850 rounded-xl shadow-sm">
+                <CheckCircle className="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0" />
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Session Completed</p>
-                  <p className="text-sm font-medium text-slate-200 mt-0.5">
+                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">
                     {formatDateWithTime(session.completed_at)}
                   </p>
                 </div>
@@ -662,14 +662,14 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
 
             {/* AI Summary Review */}
             {session.summary && (
-              <div className="bg-gradient-to-r from-cyan-950/30 to-slate-950/30 border border-cyan-900/30 rounded-2xl p-5 relative overflow-hidden">
+              <div className="bg-gradient-to-r from-cyan-50/70 to-slate-50/70 dark:from-cyan-950/30 dark:to-slate-950/30 border border-cyan-200 dark:border-cyan-900/30 rounded-2xl p-5 relative overflow-hidden shadow-sm">
                 <div className="absolute top-0 right-0 p-4 opacity-5">
-                  <TrendingUp className="w-24 h-24 text-cyan-400" />
+                  <TrendingUp className="w-24 h-24 text-cyan-600 dark:text-cyan-400" />
                 </div>
-                <h3 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                <h3 className="text-sm font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                   <Activity className="w-4 h-4" /> Comprehensive AI Evaluation
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed whitespace-pre-line relative z-10">
+                <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-line relative z-10">
                   {session.summary}
                 </p>
               </div>
@@ -677,8 +677,8 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
 
             {/* Questions & Answers Thread */}
             <div className="space-y-4">
-              <h3 className="text-sm uppercase font-bold text-slate-400 tracking-wider mb-1 flex items-center gap-2">
-                <FolderOpen className="w-4 h-4 text-cyan-400" /> Detailed Interview Transcripts
+              <h3 className="text-sm uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider mb-1 flex items-center gap-2">
+                <FolderOpen className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> Detailed Interview Transcripts
               </h3>
 
               {session.questions.map((question) => {
@@ -686,23 +686,23 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
                 const isAudio = !!answer?.audio_url;
 
                 return (
-                  <div key={question._id} className="border border-slate-800/80 rounded-2xl bg-slate-950/20 p-5 space-y-4 hover:border-slate-700/60 transition-colors">
+                  <div key={question._id} className="border border-slate-200 dark:border-slate-800/80 rounded-2xl bg-white dark:bg-slate-950/20 p-5 space-y-4 hover:border-slate-300 dark:hover:border-slate-700/60 transition-colors shadow-sm">
                     {/* Question Meta */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/50 pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/50 pb-3">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-slate-500">
                           Q{question.index + 1}
                         </span>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${question.type === "behavioural"
-                          ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
+                          ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20"
                           : question.type === "situational"
-                            ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                            : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                            ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                            : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                           }`}>
                           {question.type}
                         </span>
                         {isAudio && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20 flex items-center gap-1">
                             <Volume2 className="w-3 h-3 animate-pulse" /> Voice
                           </span>
                         )}
@@ -718,7 +718,7 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
 
                     {/* Question Text */}
                     <div>
-                      <p className="text-sm font-semibold text-white leading-relaxed">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
                         {question.text}
                       </p>
                     </div>
@@ -729,25 +729,25 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
                         {isAudio ? (
                           <AudioPlayer url={answer.audio_url!} />
                         ) : (
-                          <p className="text-sm text-slate-300 bg-slate-900/20 p-3 rounded-xl border border-slate-850/60 leading-relaxed">
+                          <p className="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/20 p-3 rounded-xl border border-slate-200 dark:border-slate-850/60 leading-relaxed">
                             {answer.text}
                           </p>
                         )}
 
                         {/* AI Question Feedback */}
                         {answer.feedback && (
-                          <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
-                            <div className="text-xs font-bold text-amber-400/90 uppercase tracking-wider mb-1 flex items-center gap-1">
+                          <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-xl p-3.5">
+                            <div className="text-xs font-bold text-amber-600 dark:text-amber-400/90 uppercase tracking-wider mb-1 flex items-center gap-1">
                               <Award className="w-3.5 h-3.5" /> AI Feedback Breakdown
                             </div>
-                            <p className="text-xs text-slate-400 leading-relaxed">
+                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                               {answer.feedback}
                             </p>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <div className="text-xs text-slate-500 italic py-2 pl-4 border-l border-slate-800">
+                      <div className="text-xs text-slate-500 italic py-2 pl-4 border-l border-slate-200 dark:border-slate-800">
                         Candidate skipped or did not submit an answer for this question yet.
                       </div>
                     )}
@@ -758,15 +758,15 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
           </div>
 
           {/* Footer Actions */}
-          <div className="border-t border-slate-800/80 p-6 bg-slate-950/40 flex items-center justify-between flex-wrap gap-4">
+          <div className="border-t border-slate-200 dark:border-slate-800/80 p-6 bg-slate-50 dark:bg-slate-950/40 flex items-center justify-between flex-wrap gap-4">
             <span className="text-xs text-slate-500">
               Session Ref: {session._id.substring(0, 10)}... • Created {formatDate(session.created_at)}
             </span>
             <div className="flex items-center gap-3">
               {onVerify && session.status === "completed" && (
                 session.is_verified ? (
-                  <span className="px-4 py-2 text-sm font-semibold text-emerald-400 flex items-center gap-1.5 border border-emerald-500/20 bg-emerald-500/5 rounded-xl select-none">
-                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" /> Verified by Admin
+                  <span className="px-4 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 border border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/5 rounded-xl select-none">
+                    <CheckCircle className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" /> Verified by Admin
                   </span>
                 ) : (
                   <button
@@ -785,7 +785,7 @@ function DetailModal({ session, isOpen, onClose, getBadgeStyles, getScoreColor, 
               )}
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer"
+                className="px-5 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
               >
                 Close Report
               </button>
@@ -814,10 +814,10 @@ function AudioPlayer({ url }: { url: string }) {
   };
 
   return (
-    <div className="border border-slate-800/80 rounded-2xl p-4 flex items-center gap-4 my-2 bg-slate-900/40">
+    <div className="border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 flex items-center gap-4 my-2 bg-slate-50 dark:bg-slate-900/40">
       <button
         onClick={toggle}
-        className="w-11 h-11 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-500/20 text-cyan-400 transition-all shrink-0 cursor-pointer"
+        className="w-11 h-11 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 flex items-center justify-center hover:bg-cyan-100 dark:hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 transition-all shrink-0 cursor-pointer"
       >
         {isPlaying ? (
           <Pause className="w-5 h-5" />
@@ -827,14 +827,14 @@ function AudioPlayer({ url }: { url: string }) {
       </button>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1.5">
-          <Volume2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-          <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Candidate Voice Recording</span>
+          <Volume2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+          <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Candidate Voice Recording</span>
         </div>
         <div className="flex items-center gap-1 h-3.5">
           {[...Array(24)].map((_, i) => (
             <motion.div
               key={i}
-              className="flex-1 bg-cyan-500/30 rounded-full"
+              className="flex-1 bg-cyan-500/40 dark:bg-cyan-500/30 rounded-full"
               style={{ height: "3px" }}
               animate={{ height: isPlaying ? `${Math.random() * 12 + 3}px` : "3px" }}
               transition={{ duration: 0.25, repeat: isPlaying ? Infinity : 0, repeatType: "reverse", delay: i * 0.02 }}

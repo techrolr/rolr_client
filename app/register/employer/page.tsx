@@ -2,105 +2,96 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
-import { AuthShell } from "@/components/auth/AuthShell";
 import { useAuthStore } from "@/stores/auth-store";
+import { AuthBanner } from "@/components/auth/AuthBanner";
+import toast from "react-hot-toast";
 
 interface EmployerRegisterForm {
+  business_name: string;
   email: string;
   password: string;
   confirmPassword: string;
-  business_name: string;
   industry: string;
-  phone?: string;
-  website_url?: string;
-  cac_number?: string;
-  contact_person_name?: string;
-  contact_person_role?: string;
-  expected_hiring_timeline?: "immediate" | "week_1" | "week_2" | "week_4" | "flex";
 }
 
-const HIRING_TIMELINES = [
-  { value: "immediate", label: "Immediate" },
-  { value: "week_1", label: "Within 1 week" },
-  { value: "week_2", label: "Within 2 weeks" },
-  { value: "week_4", label: "Within 1 month" },
-  { value: "flex", label: "Flexible" },
-];
+const isValidEmail = (email: string): boolean => {
+  const trimmed = email.trim().toLowerCase();
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!emailRegex.test(trimmed)) return false;
+  if (trimmed.startsWith(".") || trimmed.startsWith("_") || trimmed.endsWith(".")) return false;
+  return true;
+};
 
 export default function EmployerRegisterPage() {
-  const router = useRouter();
   const { registerEmployer, isLoading, error } = useAuthStore();
-  const [currentStep, setCurrentStep] = useState(1);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState<"business_name" | "email" | "password" | "confirmPassword" | null>(null);
   const [passwordValidation, setPasswordValidation] = useState({
     hasUppercase: false,
     hasLowercase: false,
     hasNumber: false,
     hasSymbol: false,
     isValidLength: false,
-    passwordsMatch: false
+    passwordsMatch: false,
   });
+
   const [formData, setFormData] = useState<EmployerRegisterForm>({
+    business_name: "",
     email: "",
     password: "",
     confirmPassword: "",
-    business_name: "",
-    industry: "",
-    phone: "",
-    website_url: "",
-    cac_number: "",
-    contact_person_name: "",
-    contact_person_role: "",
-    expected_hiring_timeline: "flex",
+    industry: "technology", // Default industry required by Backend API
   });
 
   const handleInputChange = (field: keyof EmployerRegisterForm, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    
+    setFormData((prev) => ({ ...prev, [field]: value }));
+
     // Real-time password validation
-    if (field === 'password' || field === 'confirmPassword') {
-      const password = field === 'password' ? value : formData.password;
-      const confirmPassword = field === 'confirmPassword' ? value : formData.confirmPassword;
-      
+    if (field === "password" || field === "confirmPassword") {
+      const password = field === "password" ? value : formData.password;
+      const confirmPassword = field === "confirmPassword" ? value : formData.confirmPassword;
+
       setPasswordValidation({
         hasUppercase: /[A-Z]/.test(password),
         hasLowercase: /[a-z]/.test(password),
         hasNumber: /[0-9]/.test(password),
         hasSymbol: /[^A-Za-z0-9]/.test(password),
         isValidLength: password.length >= 8,
-        passwordsMatch: password === confirmPassword && password.length > 0
+        passwordsMatch: password === confirmPassword && password.length > 0,
       });
     }
   };
 
-  const validateStep1 = () => {
+  const validateForm = () => {
     if (!formData.business_name.trim()) {
       return "Business name is required";
     }
     if (!formData.email.trim()) {
       return "Email is required";
     }
-    
-    // Enhanced email validation
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(formData.email.trim())) {
+    if (!isValidEmail(formData.email)) {
       return "Please enter a valid email address";
     }
-    
-    // Additional checks for common invalid emails
-    const email = formData.email.trim().toLowerCase();
-    if (email.startsWith('.') || email.startsWith('_') || email.endsWith('.')) {
-      return "Please enter a valid email address";
-    }
-    
+
     if (!formData.password.trim()) {
       return "Password is required";
     }
     if (formData.password.length < 8) {
       return "Password must be at least 8 characters";
+    }
+    if (!passwordValidation.hasUppercase) {
+      return "Password must contain at least one uppercase letter";
+    }
+    if (!passwordValidation.hasLowercase) {
+      return "Password must contain at least one lowercase letter";
+    }
+    if (!passwordValidation.hasNumber) {
+      return "Password must contain at least one number";
+    }
+    if (!passwordValidation.hasSymbol) {
+      return "Password must contain at least one symbol";
     }
     if (formData.password !== formData.confirmPassword) {
       return "Passwords do not match";
@@ -108,456 +99,405 @@ export default function EmployerRegisterPage() {
     return null;
   };
 
-  const validateStep2 = () => {
-    if (!formData.industry.trim()) {
-      return "Industry is required";
-    }
-    return null;
-  };
-
-  // Check if step 1 is complete (for button state)
-  const isStep1Complete = () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const email = formData.email.trim().toLowerCase();
-    
-    return (
+  const isFormComplete = () => {
+    return Boolean(
       formData.business_name.trim() &&
       formData.email.trim() &&
-      emailRegex.test(formData.email.trim()) &&
-      !email.startsWith('.') && !email.startsWith('_') && !email.endsWith('.') &&
+      isValidEmail(formData.email) &&
       formData.password.trim() &&
       formData.password.length >= 8 &&
-      /[A-Z]/.test(formData.password) && // hasUppercase
-      /[a-z]/.test(formData.password) && // hasLowercase
-      /[0-9]/.test(formData.password) && // hasNumber
-      /[^A-Za-z0-9]/.test(formData.password) && // hasSymbol
+      passwordValidation.hasUppercase &&
+      passwordValidation.hasLowercase &&
+      passwordValidation.hasNumber &&
+      passwordValidation.hasSymbol &&
       formData.confirmPassword.trim() &&
-      formData.password === formData.confirmPassword
+      passwordValidation.passwordsMatch
     );
-  };
-
-  // Check if step 2 is complete (for button state)
-  const isStep2Complete = () => {
-    return formData.industry.trim();
-  };
-
-  const handleNextStep = () => {
-    const error = validateStep1();
-    if (error) {
-      toast.error(error);
-      return;
-    }
-    setCurrentStep(2);
-  };
-
-  const handlePrevStep = () => {
-    setCurrentStep(1);
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    
-    const error = validateStep2();
-    if (error) {
-      toast.error(error);
+    setShowSuccess(false);
+
+    const validationError = validateForm();
+    if (validationError) {
+      toast.error(validationError);
       return;
     }
 
     try {
       await registerEmployer({
+        business_name: formData.business_name.trim(),
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
-        business_name: formData.business_name.trim(),
-        industry: formData.industry.trim(),
-        phone: formData.phone?.trim(),
-        website_url: formData.website_url?.trim(),
-        cac_number: formData.cac_number?.trim(),
-        contact_person_name: formData.contact_person_name?.trim(),
-        contact_person_role: formData.contact_person_role?.trim(),
-        expected_hiring_timeline: formData.expected_hiring_timeline,
+        industry: formData.industry,
       });
-      toast.success("Registration successful! Please check your email for verification.");
-      router.push("/login");
-    } catch (error) {
-      // Store handles error state.
+      setShowSuccess(true);
+    } catch {
+      // Store handles error state and triggers toast notification.
     }
   };
 
-
   return (
-    <AuthShell
-      badge="Employer"
-      title="Create your employer account"
-      subtitle="Find talent that fits your needs with our swipe-based discovery"
-    >
-      {/* Progress Indicator */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium ${
-              currentStep >= 1 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'
-            }`}>
-              1
-            </div>
-            <span className={`ml-2 text-sm font-medium ${
-              currentStep >= 1 ? 'text-blue-600' : 'text-gray-500'
-            }`}>
-              Basic Info
-            </span>
-          </div>
-          <div className="flex-1 mx-4">
-            <div className={`h-1 rounded-full ${
-              currentStep >= 2 ? 'bg-blue-600' : 'bg-gray-200'
-            }`} />
-          </div>
-          <div className="flex items-center">
-            <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium ${
-              currentStep >= 2 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'
-            }`}>
-              2
-            </div>
-            <span className={`ml-2 text-sm font-medium ${
-              currentStep >= 2 ? 'text-blue-600' : 'text-gray-500'
-            }`}>
-              Company Details
-            </span>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-white text-slate-900 flex p-4 lg:p-6 gap-6 font-sans">
+      {/* Reusable Left Panel - Employer Brand Banner */}
+      <AuthBanner
+        imageSrc="/Assets/employer_auth_card.png"
+        imageAlt="Rolr Employer Experience"
+        title="SWIPE INTO YOUR NEXT HIRE"
+        subtitle="Find talents that fits your needs with our innovative discovery platform"
+        imageMaxWidthClass="max-w-[460px]"
+      />
 
-      <form className="space-y-6" onSubmit={currentStep === 1 ? (e) => { e.preventDefault(); handleNextStep(); } : handleSubmit}>
-        {currentStep === 1 && (
-          /* Step 1: Basic Information */
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-300">Basic Information</h3>
+      {/* Right Panel - Form / Success card */}
+      {showSuccess ? (
+        <div className="w-full lg:w-[55%] flex flex-col justify-center items-center p-6 sm:p-12 relative animate-fadeIn">
+          <div className="w-full max-w-[460px] flex flex-col text-center space-y-6">
+            <div className="mx-auto w-16 h-16 rounded-full bg-green-50 flex items-center justify-center p-4 shadow-sm">
+              <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Registration successful!</h2>
+              <p className="text-sm font-semibold text-slate-500 leading-relaxed">
+                We&apos;ve sent a verification email to <strong className="text-slate-800 font-bold">{formData.email}</strong>.
+              </p>
+              <p className="text-xs font-semibold text-slate-400 leading-relaxed">
+                Click the verification link in the email to activate your account and start discovering candidates.
+              </p>
+            </div>
             
-            {/* <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">First name</span>
-                <input
-                  type="text"
-                  value={formData.first_name}
-                  onChange={(e) => handleInputChange("first_name", e.target.value)}
-                  required
-                  placeholder="John"
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-              </label>
+            <div className="rounded-2xl border border-blue-50 bg-[#2782FF]/[0.02] p-6 text-left">
+              <p className="text-sm font-bold text-[#2782FF]">
+                Next steps:
+              </p>
+              <ol className="mt-3 list-decimal list-inside space-y-2 text-xs font-semibold text-slate-600">
+                <li>Check your email inbox (including spam folder)</li>
+                <li>Click the verification link</li>
+                <li>Return here to log in to your employer dashboard</li>
+              </ol>
+            </div>
 
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">Last name</span>
-                <input
-                  type="text"
-                  value={formData.last_name}
-                  onChange={(e) => handleInputChange("last_name", e.target.value)}
-                  required
-                  placeholder="Doe"
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-              </label>
-            </div> */}
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Business name *</span>
-              <input
-                type="text"
-                value={formData.business_name}
-                onChange={(e) => handleInputChange("business_name", e.target.value)}
-                required
-                placeholder="Tech Solutions Ltd"
-                className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Email address</span>
-              <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => handleInputChange("email", e.target.value)}
-                required
-                placeholder="john@company.com"
-                className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Password</span>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  value={formData.password}
-                  onChange={(e) => handleInputChange("password", e.target.value)}
-                  required
-                  placeholder="Create a strong password"
-                  minLength={8}
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 pr-12 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
-                >
-                  {showPassword ? (
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                    </svg>
-                  ) : (
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-              
-              {/* Password Requirements */}
-              {formData.password && (
-                <div className="mt-2 space-y-1">
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.hasUppercase ? 'text-green-600' : 'text-gray-400'}`}>
-                      {passwordValidation.hasUppercase ? '✓' : '○'}
-                    </span>
-                    <span className={passwordValidation.hasUppercase ? 'text-green-600' : 'text-gray-500'}>
-                      At least one uppercase letter
-                    </span>
-                  </div>
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.hasLowercase ? 'text-green-600' : 'text-gray-400'}`}>
-                      {passwordValidation.hasLowercase ? '✓' : '○'}
-                    </span>
-                    <span className={passwordValidation.hasLowercase ? 'text-green-600' : 'text-gray-500'}>
-                      At least one lowercase letter
-                    </span>
-                  </div>
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.hasNumber ? 'text-green-600' : 'text-gray-400'}`}>
-                      {passwordValidation.hasNumber ? '✓' : '○'}
-                    </span>
-                    <span className={passwordValidation.hasNumber ? 'text-green-600' : 'text-gray-500'}>
-                      At least one number
-                    </span>
-                  </div>
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.hasSymbol ? 'text-green-600' : 'text-gray-400'}`}>
-                      {passwordValidation.hasSymbol ? '✓' : '○'}
-                    </span>
-                    <span className={passwordValidation.hasSymbol ? 'text-green-600' : 'text-gray-500'}>
-                      At least one symbol
-                    </span>
-                  </div>
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.isValidLength ? 'text-green-600' : 'text-gray-400'}`}>
-                      {passwordValidation.isValidLength ? '✓' : '○'}
-                    </span>
-                    <span className={passwordValidation.isValidLength ? 'text-green-600' : 'text-gray-500'}>
-                      At least 8 characters
-                    </span>
-                  </div>
-                </div>
-              )}
-            </label>
-
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Confirm password</span>
-              <div className="relative">
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  value={formData.confirmPassword}
-                  onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
-                  required
-                  placeholder="Confirm your password"
-                  className={`w-full rounded-xl border px-4 py-3 pr-12 text-slate-900 outline-none ring-blue-300 transition focus:ring ${
-                    formData.confirmPassword && !passwordValidation.passwordsMatch
-                      ? 'border-red-300 bg-red-50'
-                      : 'border-blue-100 bg-white'
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
-                >
-                  {showConfirmPassword ? (
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                    </svg>
-                  ) : (
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-              
-              {/* Password Match Validation */}
-              {formData.confirmPassword && (
-                <div className="mt-1">
-                  <div className="flex items-center text-xs">
-                    <span className={`mr-2 ${passwordValidation.passwordsMatch ? 'text-green-600' : 'text-red-600'}`}>
-                      {passwordValidation.passwordsMatch ? '✓' : '✗'}
-                    </span>
-                    <span className={passwordValidation.passwordsMatch ? 'text-green-600' : 'text-red-600'}>
-                      {passwordValidation.passwordsMatch ? 'Passwords match' : 'Passwords do not match'}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </label>
-          </div>
-        )}
-
-        {currentStep === 2 && (
-          /* Step 2: Company Information */
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-300">Company Information</h3>
-
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Industry *</span>
-              <select
-                value={formData.industry}
-                onChange={(e) => handleInputChange("industry", e.target.value)}
-                required
-                className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
+            <div className="pt-4">
+              <Link 
+                href="/login" 
+                className="inline-flex min-w-[170px] items-center justify-center rounded-full bg-[#2782FF] px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-500/10 hover:bg-[#1a73e8] transition-all active:scale-95"
               >
-                <option value="">Select industry</option>
-                <option value="technology">Technology</option>
-                <option value="healthcare">Healthcare</option>
-                <option value="finance">Finance</option>
-                <option value="education">Education</option>
-                <option value="retail">Retail</option>
-                <option value="manufacturing">Manufacturing</option>
-                <option value="consulting">Consulting</option>
-                <option value="media">Media & Entertainment</option>
-                <option value="real-estate">Real Estate</option>
-                <option value="other">Other</option>
-              </select>
-            </label>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">Phone number (optional)</span>
-                <input
-                  type="tel"
-                  value={formData.phone || ""}
-                  onChange={(e) => handleInputChange("phone", e.target.value)}
-                  placeholder="+234 800 000 0000"
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-              </label>
-
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">Website URL (optional)</span>
-                <input
-                  type="url"
-                  value={formData.website_url || ""}
-                  onChange={(e) => handleInputChange("website_url", e.target.value)}
-                  placeholder="https://company.com"
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-              </label>
-            </div>
-
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">CAC Registration Number (optional)</span>
-              <input
-                type="text"
-                value={formData.cac_number || ""}
-                onChange={(e) => handleInputChange("cac_number", e.target.value)}
-                placeholder="RC1234567"
-                className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-              />
-            </label>
-          </div>
-        )}
-
-        {currentStep === 2 && (
-          /* Step 2: Contact Information */
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-300">Contact Information</h3>
-            
-            <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Contact person name (optional)</span>
-              <input
-                type="text"
-                value={formData.contact_person_name || ""}
-                onChange={(e) => handleInputChange("contact_person_name", e.target.value)}
-                placeholder="HR Manager name"
-                className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-              />
-            </label>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">Contact person role (optional)</span>
-                <input
-                  type="text"
-                  value={formData.contact_person_role || ""}
-                  onChange={(e) => handleInputChange("contact_person_role", e.target.value)}
-                  placeholder="HR Manager"
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                />
-              </label>
-
-              <label className="block">
-                <span className="mb-1 block text-sm text-slate-300">Expected hiring timeline</span>
-                <select
-                  value={formData.expected_hiring_timeline || ""}
-                  onChange={(e) => handleInputChange("expected_hiring_timeline", e.target.value as any)}
-                  className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-slate-900 outline-none ring-blue-300 transition focus:ring"
-                >
-                  {HIRING_TIMELINES.map((timeline) => (
-                    <option key={timeline.value} value={timeline.value}>
-                      {timeline.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                Go to login
+              </Link>
             </div>
           </div>
-        )}
-
-
-        {/* Navigation Buttons */}
-        <div className="flex gap-4">
-          {currentStep === 2 && (
-            <button
-              type="button"
-              onClick={handlePrevStep}
-              className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-            >
-              Previous
-            </button>
-          )}
-          
-          <button
-            type={currentStep === 1 ? "button" : "submit"}
-            onClick={currentStep === 1 ? handleNextStep : undefined}
-            disabled={isLoading || (currentStep === 1 ? !isStep1Complete() : !isStep2Complete())}
-            className="glow-ring flex-1 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isLoading ? "Creating account..." : currentStep === 1 ? "Next Step" : "Create account"}
-          </button>
         </div>
-      </form>
+      ) : (
+        <div className="w-full lg:w-[55%] flex flex-col justify-center items-center p-6 sm:p-12 relative">
+          <div className="w-full max-w-[460px] flex flex-col">
+            {/* Mobile Header Logo */}
+            <div className="lg:hidden flex justify-center mb-6">
+              <Link href="/" className="text-2xl font-extrabold tracking-tight text-[#2782FF]">
+                Rolr
+              </Link>
+            </div>
 
-      <div className="mt-6 text-center">
-        <p className="text-sm text-slate-600">
-          Looking for a job?{" "}
-          <Link href="/register/job-seeker" className="font-semibold text-sky-300 hover:text-sky-200">
-            Create job seeker account
-          </Link>
-        </p>
-      </div>
+            {/* Header block */}
+            <div className="mb-10 text-center">
+              <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+                Create Your Employer Account
+              </h1>
+              <p className="mt-3 text-sm font-semibold text-slate-500 leading-normal">
+                Start your journey with AI-powered job matching
+              </p>
+            </div>
 
-      <div className="mt-4 text-center">
-        <p className="text-sm text-slate-600">
-          Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-sky-300 hover:text-sky-200">
-            Sign in
-          </Link>
-        </p>
-      </div>
-    </AuthShell>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Business Name */}
+              <div className="text-left">
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Business Name
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    required
+                    value={formData.business_name}
+                    onFocus={() => setFocusedField("business_name")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("business_name", e.target.value)}
+                    placeholder="Pace Tech"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "business_name" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Business Name:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            formData.business_name.trim().length >= 2 ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {formData.business_name.trim().length >= 2 ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${formData.business_name.trim().length >= 2 ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Company or organization name (min 2 characters)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "business_name" && formData.business_name && formData.business_name.trim().length < 2 && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Business name must be at least 2 characters
+                  </p>
+                )}
+              </div>
+
+              {/* Email */}
+              <div className="text-left">
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Email
+                </label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onFocus={() => setFocusedField("email")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    placeholder="jety@gmail.com"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "email" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Email address:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            isValidEmail(formData.email) ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {isValidEmail(formData.email) ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${isValidEmail(formData.email) ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Valid email format (e.g. name@domain.com)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "email" && formData.email.trim() && !isValidEmail(formData.email) && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Please enter a valid email address
+                  </p>
+                )}
+              </div>
+
+              {/* Password */}
+              <div className="text-left">
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={formData.password}
+                    onFocus={() => setFocusedField("password")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("password", e.target.value)}
+                    placeholder="Jeetty666"
+                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                      </svg>
+                    ) : (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    )}
+                  </button>
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "password" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Password requirements:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.isValidLength ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.isValidLength ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.isValidLength ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least 8 characters
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasUppercase ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasUppercase ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasUppercase ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one uppercase letter (A-Z)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasLowercase ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasLowercase ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasLowercase ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one lowercase letter (a-z)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasNumber ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasNumber ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasNumber ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one number (0-9)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasSymbol ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasSymbol ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasSymbol ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one symbol (e.g. !@#$%^&*)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "password" && formData.password && (
+                  !passwordValidation.isValidLength ||
+                  !passwordValidation.hasUppercase ||
+                  !passwordValidation.hasLowercase ||
+                  !passwordValidation.hasNumber ||
+                  !passwordValidation.hasSymbol
+                ) && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Password must be 8+ chars with uppercase, lowercase, number, and symbol
+                  </p>
+                )}
+              </div>
+
+              {/* Confirm Password */}
+              <div className="text-left">
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Confirm Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    required
+                    value={formData.confirmPassword}
+                    onFocus={() => setFocusedField("confirmPassword")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
+                    placeholder="Jeetty666"
+                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+                  >
+                    {showConfirmPassword ? (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                      </svg>
+                    ) : (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    )}
+                  </button>
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "confirmPassword" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Password confirmation:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.passwordsMatch ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.passwordsMatch ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.passwordsMatch ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Passwords match
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "confirmPassword" && formData.confirmPassword && !passwordValidation.passwordsMatch && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Password does not match
+                  </p>
+                )}
+              </div>
+
+              {error && (
+                <div className="rounded-2xl border border-rose-100 bg-rose-50/50 p-4 text-left">
+                  <p className="text-xs font-semibold text-rose-600">{error}</p>
+                </div>
+              )}
+
+              {/* Submit button */}
+              <button
+                type="submit"
+                disabled={isLoading || !isFormComplete()}
+                className="w-full py-4 mt-2 rounded-full bg-[#2782FF] text-white font-bold text-sm tracking-wide shadow-md shadow-blue-500/10 hover:bg-[#1a73e8] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isLoading ? "Creating account..." : "Create Account"}
+              </button>
+            </form>
+
+            {/* Footer Text */}
+            <div className="mt-8 text-center">
+              <p className="text-sm font-semibold text-slate-500">
+                Already have an account?
+                <Link href="/login" className="text-[#2782FF] hover:underline font-bold transition-all ml-1">
+                  Login
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

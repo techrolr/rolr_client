@@ -39,17 +39,17 @@ export default function AdminLoginPage() {
 
   if (isRedirecting) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center px-4">
         <div className="text-center">
-          <div className="mx-auto mb-6 h-16 w-16 animate-spin rounded-full border-4 border-cyan-500/30 border-t-cyan-400"></div>
-          <p className="text-cyan-400 text-lg font-medium">Accessing Admin Portal...</p>
+          <div className="mx-auto mb-6 h-16 w-16 animate-spin rounded-full border-4 border-cyan-500/30 border-t-cyan-500 dark:border-t-cyan-400"></div>
+          <p className="text-cyan-600 dark:text-cyan-400 text-lg font-medium">Accessing Admin Portal...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center px-4 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"></div>
@@ -63,21 +63,21 @@ export default function AdminLoginPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 mb-4 shadow-lg shadow-cyan-500/25">
             <Shield className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">Admin Portal</h1>
-          <p className="text-slate-400">Secure access to WorkSwipe administration</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Admin Portal</h1>
+          <p className="text-slate-600 dark:text-slate-400">Secure access to WorkSwipe administration</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl">
+        <div className="bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-2xl">
           <div className="flex items-center gap-2 mb-6">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-700"></div>
-            <span className="text-xs text-slate-500 uppercase tracking-widest">Authentication</span>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-700"></div>
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-200 dark:to-slate-700"></div>
+            <span className="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-widest">Authentication</span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-200 dark:to-slate-700"></div>
           </div>
 
           <div className="space-y-5">
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Admin Email
               </label>
               <div className="relative">
@@ -96,14 +96,14 @@ export default function AdminLoginPage() {
                   required
                   type="email"
                   placeholder="admin@workswipe.com"
-                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 pl-11 text-white placeholder-slate-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pl-11 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
                 />
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
             
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Password
               </label>
               <div className="relative">
@@ -122,13 +122,13 @@ export default function AdminLoginPage() {
                   required
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••••••"
-                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 pl-11 pr-11 text-white placeholder-slate-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pl-11 pr-11 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
                 />
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -137,7 +137,7 @@ export default function AdminLoginPage() {
             
             {error && (
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3">
-                <p className="text-sm text-red-400">{error}</p>
+                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
               </div>
             )}
             
@@ -166,20 +166,20 @@ export default function AdminLoginPage() {
         <div className="mt-6 text-center space-y-3">
           <Link 
             href="/forgot-password" 
-            className="text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+            className="text-sm text-slate-500 hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400 transition-colors"
           >
             Forgot password?
           </Link>
-          <div className="pt-3 border-t border-slate-800 space-y-2">
-            <p className="text-sm text-slate-500">
+          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Not an admin?{" "}
-              <Link href="/login" className="text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+              <Link href="/login" className="text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors font-medium">
                 User Login
               </Link>
             </p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Return to{" "}
-              <Link href="/" className="text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+              <Link href="/" className="text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors font-medium">
                 WorkSwipe Home
               </Link>
             </p>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { AuthBanner } from "@/components/auth/AuthBanner";
 import toast from "react-hot-toast";
@@ -15,12 +14,44 @@ interface JobSeekerRegisterForm {
   location: string;
 }
 
+const isValidFullName = (name: string): boolean => {
+  const trimmed = name.trim();
+  if (!trimmed || /\s{2,}/.test(name)) return false;
+  const parts = trimmed.split(" ");
+  if (parts.length < 2) return false;
+  return parts.every((part) => /^[\p{L}][\p{L}'-.]*$/u.test(part) && part.length >= 2);
+};
+
+const isValidEmail = (email: string): boolean => {
+  const trimmed = email.trim().toLowerCase();
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!emailRegex.test(trimmed)) return false;
+  if (trimmed.startsWith(".") || trimmed.startsWith("_") || trimmed.endsWith(".")) return false;
+  return true;
+};
+
+const getFullNameValidation = (name: string) => {
+  const trimmed = name.trim();
+  const hasNoDoubleSpaces = !/\s{2,}/.test(name);
+  const parts = trimmed ? trimmed.split(" ") : [];
+  const hasTwoNames = parts.length >= 2 && Boolean(parts[0]) && Boolean(parts[1]);
+  const eachNameMinTwoChars = hasTwoNames && parts.every((part) => part.length >= 2);
+  const isValidFormat = isValidFullName(name);
+
+  return {
+    hasTwoNames: hasTwoNames && hasNoDoubleSpaces,
+    eachNameMinTwoChars,
+    hasNoDoubleSpaces,
+    isValidFormat,
+  };
+};
+
 export default function JobSeekerRegisterPage() {
-  const router = useRouter();
   const { registerJobSeeker, isLoading, error } = useAuthStore();
   const [showSuccess, setShowSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState<"full_name" | "email" | "password" | "confirmPassword" | null>(null);
   const [passwordValidation, setPasswordValidation] = useState({
     hasUppercase: false,
     hasLowercase: false,
@@ -37,6 +68,8 @@ export default function JobSeekerRegisterPage() {
     confirmPassword: "",
     location: "Lagos, Nigeria", // Provide default location as required by Backend API
   });
+
+  const fullNameValidation = getFullNameValidation(formData.full_name);
 
   const handleInputChange = (field: keyof JobSeekerRegisterForm, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -61,17 +94,13 @@ export default function JobSeekerRegisterPage() {
     if (!formData.full_name.trim()) {
       return "Full name is required";
     }
+    if (!isValidFullName(formData.full_name)) {
+      return "Full name must have at least 2 names (min 2 characters each) separated by a single space";
+    }
     if (!formData.email.trim()) {
       return "Email is required";
     }
-
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(formData.email.trim())) {
-      return "Please enter a valid email address";
-    }
-
-    const email = formData.email.trim().toLowerCase();
-    if (email.startsWith(".") || email.startsWith("_") || email.endsWith(".")) {
+    if (!isValidEmail(formData.email)) {
       return "Please enter a valid email address";
     }
 
@@ -81,6 +110,18 @@ export default function JobSeekerRegisterPage() {
     if (formData.password.length < 8) {
       return "Password must be at least 8 characters";
     }
+    if (!passwordValidation.hasUppercase) {
+      return "Password must contain at least one uppercase letter";
+    }
+    if (!passwordValidation.hasLowercase) {
+      return "Password must contain at least one lowercase letter";
+    }
+    if (!passwordValidation.hasSymbol) {
+      return "Password must contain at least one symbol";
+    }
+    if (!passwordValidation.hasNumber) {
+      return "Password must contain at least one number";
+    }
     if (formData.password !== formData.confirmPassword) {
       return "Passwords do not match";
     }
@@ -88,20 +129,19 @@ export default function JobSeekerRegisterPage() {
   };
 
   const isStep1Complete = () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const email = formData.email.trim().toLowerCase();
-
-    return (
+    return Boolean(
       formData.full_name.trim() &&
+      isValidFullName(formData.full_name) &&
       formData.email.trim() &&
-      emailRegex.test(formData.email.trim()) &&
-      !email.startsWith(".") &&
-      !email.startsWith("_") &&
-      !email.endsWith(".") &&
+      isValidEmail(formData.email) &&
       formData.password.trim() &&
       formData.password.length >= 8 &&
+      passwordValidation.hasUppercase &&
+      passwordValidation.hasLowercase &&
+      passwordValidation.hasSymbol &&
+      passwordValidation.hasNumber &&
       formData.confirmPassword.trim() &&
-      formData.password === formData.confirmPassword
+      passwordValidation.passwordsMatch
     );
   };
 
@@ -145,7 +185,7 @@ export default function JobSeekerRegisterPage() {
             <div className="space-y-3">
               <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Registration successful!</h2>
               <p className="text-sm font-semibold text-slate-500 leading-relaxed">
-                We've sent a verification email to <strong className="text-slate-800 font-bold">{formData.email}</strong>.
+                We&apos;ve sent a verification email to <strong className="text-slate-800 font-bold">{formData.email}</strong>.
               </p>
               <p className="text-xs font-semibold text-slate-400 leading-relaxed">
                 Click the verification link in the email to activate your account and start your job search.
@@ -199,14 +239,58 @@ export default function JobSeekerRegisterPage() {
                 <label className="block text-sm font-bold text-slate-700 mb-2">
                   Full Name
                 </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.full_name}
-                  onChange={(e) => handleInputChange("full_name", e.target.value)}
-                  placeholder="Jetty Connor"
-                  className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border-none text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] transition-all text-sm"
-                />
+                <div className="relative">
+                  <input
+                    type="text"
+                    required
+                    value={formData.full_name}
+                    onFocus={() => setFocusedField("full_name")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("full_name", e.target.value)}
+                    placeholder="Jetty Connor"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "full_name" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Full name requirements:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            fullNameValidation.hasTwoNames ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {fullNameValidation.hasTwoNames ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${fullNameValidation.hasTwoNames ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least 2 names separated by a single space
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            fullNameValidation.eachNameMinTwoChars ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {fullNameValidation.eachNameMinTwoChars ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${fullNameValidation.eachNameMinTwoChars ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Each name must be at least 2 characters (e.g. John Doe)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "full_name" && formData.full_name && !fullNameValidation.isValidFormat && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    {!fullNameValidation.hasTwoNames
+                      ? "Full name must have at least 2 names separated by a single space"
+                      : !fullNameValidation.eachNameMinTwoChars
+                      ? "Each name must be at least 2 characters (no single letters like 'w s')"
+                      : "Please enter a valid full name with single spacing"}
+                  </p>
+                )}
               </div>
 
               {/* Email */}
@@ -214,14 +298,44 @@ export default function JobSeekerRegisterPage() {
                 <label className="block text-sm font-bold text-slate-700 mb-2">
                   Email
                 </label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
-                  placeholder="jetty@gmail.com"
-                  className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border-none text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] transition-all text-sm"
-                />
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onFocus={() => setFocusedField("email")}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    placeholder="jetty@gmail.com"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
+                  />
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "email" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Email address:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            isValidEmail(formData.email) ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {isValidEmail(formData.email) ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${isValidEmail(formData.email) ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Valid email format (e.g. name@domain.com)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {focusedField !== "email" && formData.email && !isValidEmail(formData.email) && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Please enter a valid email address (e.g. name@domain.com)
+                  </p>
+                )}
               </div>
 
               {/* Password */}
@@ -234,14 +348,17 @@ export default function JobSeekerRegisterPage() {
                     type={showPassword ? "text" : "password"}
                     required
                     value={formData.password}
+                    onFocus={() => setFocusedField("password")}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) => handleInputChange("password", e.target.value)}
                     placeholder="Jeetty666"
-                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border-none text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] transition-all text-sm"
+                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
                   />
                   <button
                     type="button"
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
                   >
                     {showPassword ? (
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -254,7 +371,79 @@ export default function JobSeekerRegisterPage() {
                       </svg>
                     )}
                   </button>
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "password" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Password requirements:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.isValidLength ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.isValidLength ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.isValidLength ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least 8 characters
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasUppercase ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasUppercase ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasUppercase ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one uppercase letter (A-Z)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasLowercase ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasLowercase ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasLowercase ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one lowercase letter (a-z)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasNumber ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasNumber ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasNumber ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one number (0-9)
+                          </span>
+                        </div>
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.hasSymbol ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.hasSymbol ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.hasSymbol ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            At least one symbol (e.g. !@#$%^&*)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
+
+                {focusedField !== "password" && formData.password && (
+                  !passwordValidation.isValidLength ||
+                  !passwordValidation.hasUppercase ||
+                  !passwordValidation.hasLowercase ||
+                  !passwordValidation.hasNumber ||
+                  !passwordValidation.hasSymbol
+                ) && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
+                    Password must be 8+ chars with uppercase, lowercase, number, and symbol
+                  </p>
+                )}
               </div>
 
               {/* Confirm Password */}
@@ -267,14 +456,17 @@ export default function JobSeekerRegisterPage() {
                     type={showConfirmPassword ? "text" : "password"}
                     required
                     value={formData.confirmPassword}
+                    onFocus={() => setFocusedField("confirmPassword")}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
                     placeholder="Jeetty666"
-                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border-none text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] transition-all text-sm"
+                    className="w-full px-5 py-4 pr-12 rounded-2xl bg-[#f5f6f8] border border-transparent text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#2782FF] focus:bg-white transition-all text-sm"
                   />
                   <button
                     type="button"
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
                   >
                     {showConfirmPassword ? (
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -287,11 +479,30 @@ export default function JobSeekerRegisterPage() {
                       </svg>
                     )}
                   </button>
+
+                  {/* Tooltip while typing */}
+                  {focusedField === "confirmPassword" && (
+                    <div className="pointer-events-none absolute top-[calc(100%+8px)] left-0 z-30 w-full p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border border-slate-700/60 select-none">
+                      <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-t border-l border-slate-700/60" />
+                      <p className="text-xs font-bold text-slate-300 mb-2.5">Password confirmation:</p>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center">
+                          <span className={`mr-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
+                            passwordValidation.passwordsMatch ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'
+                          }`}>
+                            {passwordValidation.passwordsMatch ? '✓' : '○'}
+                          </span>
+                          <span className={`transition-colors ${passwordValidation.passwordsMatch ? 'text-emerald-400 font-semibold' : 'text-slate-300'}`}>
+                            Passwords match
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Error validation message */}
-                {formData.confirmPassword && !passwordValidation.passwordsMatch && (
-                  <p className="mt-2 text-xs font-semibold text-rose-500 text-left animate-slideDown">
+                {focusedField !== "confirmPassword" && formData.confirmPassword && !passwordValidation.passwordsMatch && (
+                  <p className="mt-1.5 text-xs font-semibold text-rose-500 text-left">
                     Password does not match
                   </p>
                 )}

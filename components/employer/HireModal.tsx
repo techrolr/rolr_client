@@ -325,13 +325,13 @@ export function HireModal({
                   Employer Billing Rate ({currency} / {billingCycle}) <span className="text-rose-500">*</span>
                 </label>
                 <div
-                  className={`flex rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-all ${
+                  className={`flex items-stretch rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-all ${
                     errors.employerBillingRate
                       ? "border-rose-400 ring-2 ring-rose-100 dark:ring-rose-950"
                       : "border-slate-200 dark:border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-950"
                   }`}
                 >
-                  <span className="inline-flex items-center px-3.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs border-r border-slate-200 dark:border-slate-800 select-none shrink-0">
+                  <span className="inline-flex items-center justify-center px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border-r border-slate-200 dark:border-slate-700 select-none shrink-0 min-w-[68px]">
                     {getCurrencySymbol(currency)}
                   </span>
                   <input
@@ -340,8 +340,8 @@ export function HireModal({
                     step="0.01"
                     value={employerBillingRate}
                     onChange={(e) => setEmployerBillingRate(e.target.value)}
-                    placeholder="e.g. 6000"
-                    className="w-full px-3.5 py-2.5 text-sm bg-transparent text-slate-900 dark:text-slate-100 outline-none"
+                    placeholder="6000"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -364,13 +364,13 @@ export function HireModal({
                   </span>
                 </div>
                 <div
-                  className={`flex rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-all ${
+                  className={`flex items-stretch rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-all ${
                     errors.jobSeekerPayoutRate
                       ? "border-rose-400 ring-2 ring-rose-100 dark:ring-rose-950"
                       : "border-slate-200 dark:border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-950"
                   }`}
                 >
-                  <span className="inline-flex items-center px-3.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs border-r border-slate-200 dark:border-slate-800 select-none shrink-0">
+                  <span className="inline-flex items-center justify-center px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border-r border-slate-200 dark:border-slate-700 select-none shrink-0 min-w-[68px]">
                     {getCurrencySymbol(currency)}
                   </span>
                   <input
@@ -379,8 +379,8 @@ export function HireModal({
                     step="0.01"
                     value={jobSeekerPayoutRate}
                     onChange={(e) => setJobSeekerPayoutRate(e.target.value)}
-                    placeholder="e.g. 4500"
-                    className="w-full px-3.5 py-2.5 text-sm bg-transparent text-slate-900 dark:text-slate-100 outline-none"
+                    placeholder="4500"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">

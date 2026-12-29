@@ -226,24 +226,24 @@ export function OfferDetailDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
-            className="w-screen max-w-xl bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col text-slate-100"
+            className="w-screen max-w-xl bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col text-slate-900 dark:text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Header */}
-            <div className="p-6 border-b border-slate-800 flex items-start justify-between bg-slate-950/60">
+            <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between bg-slate-50 dark:bg-slate-950/60">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
                     Bilateral Offer Audit
                   </span>
                   <OfferStatusBadge status={offer.status} />
                 </div>
-                <h2 className="text-xl font-bold text-white mt-1">{offer.role}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">Offer ID: {offer._id}</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-1">{offer.role}</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Offer ID: {offer._id}</p>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -252,78 +252,78 @@ export function OfferDetailDrawer({
             {/* Drawer Content */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
               {/* Bilateral Parties Card */}
-              <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-950/70 border border-slate-800">
+              <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                 {/* Employer Party */}
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <Building2 className="w-3 h-3 text-cyan-400" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <Building2 className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                     Employer Client
                   </span>
-                  <p className="font-bold text-sm text-white">{employerName}</p>
-                  <p className="text-slate-400 text-[11px] truncate">{employer?.email}</p>
-                  <span className="inline-block mt-1 text-[9px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                  <p className="font-bold text-sm text-slate-900 dark:text-white">{employerName}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px] truncate">{employer?.email}</p>
+                  <span className="inline-block mt-1 text-[9px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-medium">
                     Client Services Party
                   </span>
                 </div>
 
                 {/* Candidate Party */}
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <User className="w-3 h-3 text-blue-400" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <User className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                     Candidate Contractor
                   </span>
-                  <p className="font-bold text-sm text-white">{candidateName}</p>
-                  <p className="text-slate-400 text-[11px] truncate">{candidate?.email}</p>
-                  <span className="inline-block mt-1 text-[9px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                  <p className="font-bold text-sm text-slate-900 dark:text-white">{candidateName}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px] truncate">{candidate?.email}</p>
+                  <span className="inline-block mt-1 text-[9px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-medium">
                     Contractor Party
                   </span>
                 </div>
               </div>
 
               {/* Bilateral Rate Comparison & Rolr Margin */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/20 border border-cyan-800/40 space-y-4">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-50 via-cyan-50/40 to-blue-50/20 border border-cyan-200 dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/20 dark:border-cyan-800/40 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 flex items-center gap-1.5">
                     <DollarSign className="w-4 h-4" />
                     Admin Rate Audit & Rolr Margin
                   </h4>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800 font-semibold">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-800 font-semibold">
                     Admin Eyes Only
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 pt-1">
                   {/* Employer Rate */}
-                  <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">
+                  <div className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">
                       Employer Bill Rate
                     </span>
-                    <span className="text-base font-extrabold text-white mt-1 block">
+                    <span className="text-base font-extrabold text-slate-900 dark:text-white mt-1 block">
                       {formatRate(offer.employerBillingRate)}
                     </span>
-                    <span className="text-[9px] text-slate-500">Billed to client</span>
+                    <span className="text-[9px] text-slate-400 dark:text-slate-500">Billed to client</span>
                   </div>
 
                   {/* Candidate Payout */}
-                  <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">
+                  <div className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">
                       Talent Payout Rate
                     </span>
-                    <span className="text-base font-extrabold text-blue-400 mt-1 block">
+                    <span className="text-base font-extrabold text-blue-600 dark:text-blue-400 mt-1 block">
                       {formatRate(offer.jobSeekerPayoutRate)}
                     </span>
-                    <span className="text-[9px] text-slate-500">Paid to contractor</span>
+                    <span className="text-[9px] text-slate-400 dark:text-slate-500">Paid to contractor</span>
                   </div>
 
                   {/* Rolr Margin */}
-                  <div className="p-3 rounded-xl bg-cyan-950/50 border border-cyan-800/60">
-                    <span className="text-[10px] text-cyan-300 block font-semibold">
+                  <div className="p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800/60 shadow-xs">
+                    <span className="text-[10px] text-cyan-800 dark:text-cyan-300 block font-semibold">
                       Rolr Gross Margin
                     </span>
-                    <span className="text-base font-black text-cyan-300 mt-1 block">
+                    <span className="text-base font-black text-cyan-700 dark:text-cyan-300 mt-1 block">
                       {formatRate(marginAmount)}
                     </span>
-                    <span className="text-[10px] font-bold text-emerald-400 flex items-center gap-0.5">
+                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
                       <TrendingUp className="w-2.5 h-2.5" />
                       {marginPercent}% margin
                     </span>
@@ -335,8 +335,8 @@ export function OfferDetailDrawer({
               {hasContracts && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       Live Bilateral Legal Agreements
                     </h4>
                     {canResendContracts && (
@@ -344,7 +344,7 @@ export function OfferDetailDrawer({
                         type="button"
                         onClick={openResendModal}
                         disabled={resendingBulk || actionLoading}
-                        className="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer transition-colors"
+                        className="text-[11px] font-bold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Resend Options</span>
@@ -354,19 +354,19 @@ export function OfferDetailDrawer({
 
                   <div className="grid grid-cols-1 gap-3.5">
                     {/* Agreement 1: Client Agreement (Rolr ↔ Employer) */}
-                    <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white text-xs">
+                            <span className="font-bold text-slate-900 dark:text-white text-xs">
                               Client Services Agreement
                             </span>
                             <ContractStatusBadge
                               status={clientContract?.status || (offer.status === "accepted" ? "sent" : "draft")}
                             />
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
-                            Parties: <span className="text-slate-300 font-semibold">Rolr Inc. ↔ {employerName}</span>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            Parties: <span className="text-slate-700 dark:text-slate-300 font-semibold">Rolr Inc. ↔ {employerName}</span>
                           </p>
                         </div>
 
@@ -377,8 +377,8 @@ export function OfferDetailDrawer({
                           disabled={isClientSigned || resendingContractId === (clientContractId || "client_agreement") || actionLoading}
                           className={`px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                             isClientSigned
-                              ? "bg-slate-900 text-emerald-400 border border-emerald-900/40 cursor-not-allowed opacity-80"
-                              : "bg-cyan-500/10 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 border border-cyan-500/30 active:scale-95"
+                              ? "bg-slate-100 text-emerald-700 border border-emerald-300 dark:bg-slate-900 dark:text-emerald-400 dark:border-emerald-900/40 cursor-not-allowed opacity-80"
+                              : "bg-cyan-50 hover:bg-cyan-600 text-cyan-700 hover:text-white border border-cyan-200 dark:bg-cyan-500/10 dark:hover:bg-cyan-500 dark:text-cyan-400 dark:hover:text-slate-950 dark:border-cyan-500/30 active:scale-95 shadow-xs"
                           }`}
                           title={isClientSigned ? "Contract already signed by Employer" : "Resend fresh signing link to Employer"}
                         >
@@ -391,23 +391,23 @@ export function OfferDetailDrawer({
                         </button>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-900 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-900 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
                         <div className="space-y-0.5">
                           {clientContract?.externalId && (
                             <div>
-                              Ref: <span className="text-slate-300 font-mono">{clientContract.externalId}</span>
+                              Ref: <span className="text-slate-700 dark:text-slate-300 font-mono">{clientContract.externalId}</span>
                             </div>
                           )}
                           {clientContract?.documensoDocumentId && (
                             <div>
                               Documenso ID:{" "}
-                              <span className="text-slate-300 font-mono">
+                              <span className="text-slate-700 dark:text-slate-300 font-mono">
                                 {clientContract.documensoDocumentId}
                               </span>
                             </div>
                           )}
                           {clientContract?.signedAt && (
-                            <div className="text-emerald-400 font-medium">
+                            <div className="text-emerald-600 dark:text-emerald-400 font-medium">
                               Signed on: {new Date(clientContract.signedAt).toLocaleString()}
                             </div>
                           )}
@@ -418,7 +418,7 @@ export function OfferDetailDrawer({
                             href={clientContract.documentUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-cyan-400 hover:underline flex items-center gap-1 font-semibold ml-auto"
+                            className="text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 font-semibold ml-auto"
                           >
                             <span>Open in Documenso</span>
                             <ExternalLink className="w-3 h-3" />
@@ -428,19 +428,19 @@ export function OfferDetailDrawer({
                     </div>
 
                     {/* Agreement 2: Contractor Agreement (Rolr ↔ Job Seeker) */}
-                    <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white text-xs">
+                            <span className="font-bold text-slate-900 dark:text-white text-xs">
                               Contractor Agreement
                             </span>
                             <ContractStatusBadge
                               status={contractorContract?.status || (offer.status === "accepted" ? "sent" : "draft")}
                             />
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
-                            Parties: <span className="text-slate-300 font-semibold">Rolr Inc. ↔ {candidateName}</span>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            Parties: <span className="text-slate-700 dark:text-slate-300 font-semibold">Rolr Inc. ↔ {candidateName}</span>
                           </p>
                         </div>
 
@@ -451,8 +451,8 @@ export function OfferDetailDrawer({
                           disabled={isContractorSigned || resendingContractId === (contractorContractId || "contractor_agreement") || actionLoading}
                           className={`px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                             isContractorSigned
-                              ? "bg-slate-900 text-emerald-400 border border-emerald-900/40 cursor-not-allowed opacity-80"
-                              : "bg-blue-500/10 hover:bg-blue-500 text-blue-400 hover:text-slate-950 border border-blue-500/30 active:scale-95"
+                              ? "bg-slate-100 text-emerald-700 border border-emerald-300 dark:bg-slate-900 dark:text-emerald-400 dark:border-emerald-900/40 cursor-not-allowed opacity-80"
+                              : "bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 dark:bg-blue-500/10 dark:hover:bg-blue-500 dark:text-blue-400 dark:hover:text-slate-950 dark:border-blue-500/30 active:scale-95 shadow-xs"
                           }`}
                           title={isContractorSigned ? "Contract already signed by Candidate" : "Resend fresh signing link to Candidate"}
                         >
@@ -465,23 +465,23 @@ export function OfferDetailDrawer({
                         </button>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-900 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-900 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
                         <div className="space-y-0.5">
                           {contractorContract?.externalId && (
                             <div>
-                              Ref: <span className="text-slate-300 font-mono">{contractorContract.externalId}</span>
+                              Ref: <span className="text-slate-700 dark:text-slate-300 font-mono">{contractorContract.externalId}</span>
                             </div>
                           )}
                           {contractorContract?.documensoDocumentId && (
                             <div>
                               Documenso ID:{" "}
-                              <span className="text-slate-300 font-mono">
+                              <span className="text-slate-700 dark:text-slate-300 font-mono">
                                 {contractorContract.documensoDocumentId}
                               </span>
                             </div>
                           )}
                           {contractorContract?.signedAt && (
-                            <div className="text-emerald-400 font-medium">
+                            <div className="text-emerald-600 dark:text-emerald-400 font-medium">
                               Signed on: {new Date(contractorContract.signedAt).toLocaleString()}
                             </div>
                           )}
@@ -492,7 +492,7 @@ export function OfferDetailDrawer({
                             href={contractorContract.documentUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-blue-400 hover:underline flex items-center gap-1 font-semibold ml-auto"
+                            className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold ml-auto"
                           >
                             <span>Open in Documenso</span>
                             <ExternalLink className="w-3 h-3" />
@@ -505,27 +505,27 @@ export function OfferDetailDrawer({
               )}
 
               {/* Offer Terms & Timeline */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Start Date:</span>
-                  <span className="font-bold text-white">{formatDate(offer.startDate)}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Start Date:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">{formatDate(offer.startDate)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">End Date:</span>
-                  <span className="font-bold text-white">{formatDate(offer.endDate)}</span>
+                  <span className="text-slate-500 dark:text-slate-400">End Date:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">{formatDate(offer.endDate)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Duration:</span>
-                  <span className="font-bold text-white">{offer.duration || "Standard"}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Duration:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">{offer.duration || "Standard"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Billing Cycle:</span>
-                  <span className="font-bold text-white capitalize">{offer.billingCycle}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Billing Cycle:</span>
+                  <span className="font-bold text-slate-900 dark:text-white capitalize">{offer.billingCycle}</span>
                 </div>
                 {offer.terms && (
-                  <div className="pt-2 border-t border-slate-800">
-                    <span className="text-slate-400 block mb-1">Custom Notes / Scope:</span>
-                    <p className="text-slate-300 leading-relaxed bg-slate-900 p-2.5 rounded-lg whitespace-pre-wrap">
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <span className="text-slate-500 dark:text-slate-400 block mb-1">Custom Notes / Scope:</span>
+                    <p className="text-slate-800 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900 p-2.5 rounded-lg whitespace-pre-wrap border border-slate-200 dark:border-transparent">
                       {offer.terms}
                     </p>
                   </div>
@@ -534,13 +534,13 @@ export function OfferDetailDrawer({
 
               {/* Rejection / Decline Details */}
               {offer.rejectionReason && (
-                <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-800/60 text-rose-300">
+                <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300">
                   <span className="font-bold block mb-0.5">Admin Rejection Reason:</span>
                   <p>{offer.rejectionReason}</p>
                 </div>
               )}
               {offer.declineReason && (
-                <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 text-slate-300">
+                <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                   <span className="font-bold block mb-0.5">Candidate Decline Reason:</span>
                   <p>{offer.declineReason}</p>
                 </div>
@@ -549,12 +549,12 @@ export function OfferDetailDrawer({
 
             {/* Drawer Footer Actions */}
             {offer.status === "pending_admin_approval" && (
-              <div className="p-6 border-t border-slate-800 bg-slate-950/80 flex items-center justify-end gap-3">
+              <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowRejectModal(true)}
                   disabled={actionLoading}
-                  className="px-5 py-2.5 rounded-full border border-rose-500/50 text-rose-400 hover:bg-rose-500/10 font-bold text-xs transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full border border-rose-300 dark:border-rose-500/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-bold text-xs transition-colors cursor-pointer"
                 >
                   Reject Offer
                 </button>
@@ -562,7 +562,7 @@ export function OfferDetailDrawer({
                   type="button"
                   onClick={handleApprove}
                   disabled={actionLoading}
-                  className="px-6 py-2.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   {actionLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -576,16 +576,16 @@ export function OfferDetailDrawer({
 
             {/* When offer is accepted, display Resend Contracts button in footer */}
             {offer.status === "accepted" && canResendContracts && (
-              <div className="p-6 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between gap-4">
-                <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 flex items-center justify-between gap-4">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Contracts Dispatched</span>
                 </div>
                 <button
                   type="button"
                   onClick={openResendModal}
                   disabled={resendingBulk || actionLoading}
-                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   {resendingBulk ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -615,23 +615,23 @@ export function OfferDetailDrawer({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl z-10 text-slate-100"
+              className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center gap-2.5 text-cyan-400 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="flex items-center gap-2.5 text-cyan-600 dark:text-cyan-400 mb-2">
+                <div className="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                   <Send className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-white">Resend Bilateral Legal Contracts</h3>
-                  <p className="text-[11px] text-slate-400">Documenso Electronic Signature Dispatch</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Resend Bilateral Legal Contracts</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Documenso Electronic Signature Dispatch</p>
                 </div>
               </div>
 
               {/* Informative Alert */}
-              <div className="mt-4 p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-800/40 text-xs text-slate-300 flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="mt-4 p-3.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/40 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   Resending will generate fresh signing links via Documenso and email them directly to the selected parties. Any previously issued unsigned links will be automatically invalidated.
                 </p>
@@ -639,7 +639,7 @@ export function OfferDetailDrawer({
 
               {/* Agreement Options */}
               <div className="mt-5 space-y-2.5">
-                <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider text-[10px]">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider text-[10px]">
                   Select Contract Scope to Resend
                 </label>
 
@@ -647,10 +647,10 @@ export function OfferDetailDrawer({
                 <label
                   className={`flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${
                     isClientSigned || isContractorSigned
-                      ? "opacity-50 cursor-not-allowed bg-slate-950/40 border-slate-800"
+                      ? "opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800"
                       : contractTypeToResend === "both"
-                      ? "bg-cyan-500/10 border-cyan-500 text-white shadow-sm"
-                      : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
+                      ? "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-500 text-slate-900 dark:text-white shadow-sm"
+                      : "bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700"
                   }`}
                 >
                   <input
@@ -664,14 +664,14 @@ export function OfferDetailDrawer({
                   />
                   <div className="flex-1 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white">Both Agreements (Recommended)</span>
+                      <span className="font-bold text-slate-900 dark:text-white">Both Agreements (Recommended)</span>
                       {(isClientSigned || isContractorSigned) && (
-                        <span className="text-[10px] text-amber-400 font-semibold">
+                        <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold">
                           Unavailable (1 already signed)
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-400 text-[11px] mt-0.5">
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
                       Resends both the Client Services Agreement (Employer) and Contractor Agreement (Candidate).
                     </p>
                   </div>
@@ -681,10 +681,10 @@ export function OfferDetailDrawer({
                 <label
                   className={`flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${
                     isClientSigned
-                      ? "opacity-50 cursor-not-allowed bg-slate-950/40 border-slate-800"
+                      ? "opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800"
                       : contractTypeToResend === "client_agreement"
-                      ? "bg-cyan-500/10 border-cyan-500 text-white shadow-sm"
-                      : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
+                      ? "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-500 text-slate-900 dark:text-white shadow-sm"
+                      : "bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700"
                   }`}
                 >
                   <input
@@ -698,15 +698,15 @@ export function OfferDetailDrawer({
                   />
                   <div className="flex-1 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white">Client Services Agreement Only</span>
+                      <span className="font-bold text-slate-900 dark:text-white">Client Services Agreement Only</span>
                       {isClientSigned ? (
-                        <span className="text-[10px] text-emerald-400 font-bold">Already Signed</span>
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Already Signed</span>
                       ) : (
-                        <span className="text-[10px] text-cyan-400 font-semibold">Employer</span>
+                        <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-semibold">Employer</span>
                       )}
                     </div>
-                    <p className="text-slate-400 text-[11px] mt-0.5">
-                      Dispatches email exclusively to <span className="text-slate-200">{employerName}</span> ({employer?.email}).
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                      Dispatches email exclusively to <span className="text-slate-800 dark:text-slate-200 font-semibold">{employerName}</span> ({employer?.email}).
                     </p>
                   </div>
                 </label>
@@ -715,10 +715,10 @@ export function OfferDetailDrawer({
                 <label
                   className={`flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${
                     isContractorSigned
-                      ? "opacity-50 cursor-not-allowed bg-slate-950/40 border-slate-800"
+                      ? "opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800"
                       : contractTypeToResend === "contractor_agreement"
-                      ? "bg-cyan-500/10 border-cyan-500 text-white shadow-sm"
-                      : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
+                      ? "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-500 text-slate-900 dark:text-white shadow-sm"
+                      : "bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700"
                   }`}
                 >
                   <input
@@ -732,27 +732,27 @@ export function OfferDetailDrawer({
                   />
                   <div className="flex-1 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white">Contractor Agreement Only</span>
+                      <span className="font-bold text-slate-900 dark:text-white">Contractor Agreement Only</span>
                       {isContractorSigned ? (
-                        <span className="text-[10px] text-emerald-400 font-bold">Already Signed</span>
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Already Signed</span>
                       ) : (
-                        <span className="text-[10px] text-blue-400 font-semibold">Candidate</span>
+                        <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Candidate</span>
                       )}
                     </div>
-                    <p className="text-slate-400 text-[11px] mt-0.5">
-                      Dispatches email exclusively to <span className="text-slate-200">{candidateName}</span> ({candidate?.email}).
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                      Dispatches email exclusively to <span className="text-slate-800 dark:text-slate-200 font-semibold">{candidateName}</span> ({candidate?.email}).
                     </p>
                   </div>
                 </label>
               </div>
 
               {/* Modal Actions */}
-              <div className="mt-6 flex justify-end gap-3 pt-2 border-t border-slate-800">
+              <div className="mt-6 flex justify-end gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowResendModal(false)}
                   disabled={resendingBulk}
-                  className="px-4 py-2 rounded-full border border-slate-800 text-xs font-bold text-slate-400 hover:bg-slate-800 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
@@ -760,7 +760,7 @@ export function OfferDetailDrawer({
                   type="button"
                   onClick={handleBulkResend}
                   disabled={resendingBulk}
-                  className="px-5 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   {resendingBulk ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -790,20 +790,20 @@ export function OfferDetailDrawer({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl z-10 text-slate-100"
+              className="relative w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center gap-2 text-rose-400 mb-2">
+              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 mb-2">
                 <AlertTriangle className="w-5 h-5" />
                 <h3 className="font-bold text-base">Reject Hire Offer</h3>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Rejecting this offer returns the candidate application to the shortlisted status. Please provide a clear explanation for the employer.
               </p>
 
               <div className="mt-4">
-                <label className="block text-xs font-bold text-slate-300 mb-1">
-                  Rejection Reason (min 3 chars) <span className="text-rose-400">*</span>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Rejection Reason (min 3 chars) <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   rows={3}
@@ -813,9 +813,9 @@ export function OfferDetailDrawer({
                     if (rejectError) setRejectError("");
                   }}
                   placeholder="e.g. Rate margin falls below threshold, incomplete compliance details..."
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-rose-500"
                 />
-                {rejectError && <p className="mt-1 text-xs text-rose-400">{rejectError}</p>}
+                {rejectError && <p className="mt-1 text-xs text-rose-500">{rejectError}</p>}
               </div>
 
               <div className="mt-6 flex justify-end gap-3">
@@ -823,7 +823,7 @@ export function OfferDetailDrawer({
                   type="button"
                   onClick={() => setShowRejectModal(false)}
                   disabled={actionLoading}
-                  className="px-4 py-2 rounded-full border border-slate-800 text-xs font-bold text-slate-400 hover:bg-slate-800 cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   Cancel
                 </button>

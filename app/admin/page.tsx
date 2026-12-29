@@ -166,14 +166,14 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Dashboard Overview</h1>
-          <p className="text-slate-400">Welcome back! Here's what's happening on WorkSwipe today.</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">Dashboard Overview</h1>
+          <p className="text-slate-600 dark:text-slate-400 text-sm">Welcome back! Here's what's happening on WorkSwipe today.</p>
         </div>
         <div className="flex items-center gap-3">
           <select
             value={period}
             onChange={(e) => setPeriod(e.target.value as any)}
-            className="block w-36 pl-3 pr-10 py-2.5 border border-slate-700 rounded-xl bg-slate-800/50 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 sm:text-sm appearance-none transition-all"
+            className="block w-36 pl-3 pr-10 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800/50 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 sm:text-sm appearance-none transition-all shadow-xs cursor-pointer"
           >
             <option value="7d">Last 7 Days</option>
             <option value="30d">Last 30 Days</option>
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
           </select>
           <button 
             onClick={fetchStats}
-            className="p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+            className="p-2.5 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-xs cursor-pointer"
           >
             <RefreshCw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
@@ -193,7 +193,7 @@ export default function AdminDashboard() {
       {isLoading && !statsData ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map(i => (
-            <div key={i} className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 h-32 animate-pulse flex items-center justify-center">
+            <div key={i} className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 h-32 animate-pulse flex items-center justify-center shadow-xs">
               <div className="w-8 h-8 border-2 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"></div>
             </div>
           ))}
@@ -203,24 +203,24 @@ export default function AdminDashboard() {
           {stats.map((stat) => (
             <div 
               key={stat.name}
-              className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all duration-300 group relative overflow-hidden"
+              className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 group relative overflow-hidden shadow-xs"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className={`p-3 rounded-xl bg-gradient-to-br ${
-                  stat.color === 'cyan' ? 'from-cyan-500/20 to-blue-500/20' :
-                  stat.color === 'blue' ? 'from-blue-500/20 to-indigo-500/20' :
-                  stat.color === 'green' ? 'from-green-500/20 to-emerald-500/20' :
-                  'from-purple-500/20 to-pink-500/20'
+                  stat.color === 'cyan' ? 'from-cyan-500/10 to-blue-500/10 dark:from-cyan-500/20 dark:to-blue-500/20' :
+                  stat.color === 'blue' ? 'from-blue-500/10 to-indigo-500/10 dark:from-blue-500/20 dark:to-indigo-500/20' :
+                  stat.color === 'green' ? 'from-green-500/10 to-emerald-500/10 dark:from-green-500/20 dark:to-emerald-500/20' :
+                  'from-purple-500/10 to-pink-500/10 dark:from-purple-500/20 dark:to-pink-500/20'
                 }`}>
                   <stat.icon className={`w-6 h-6 ${
-                    stat.color === 'cyan' ? 'text-cyan-400' :
-                    stat.color === 'blue' ? 'text-blue-400' :
-                    stat.color === 'green' ? 'text-green-400' :
-                    'text-purple-400'
+                    stat.color === 'cyan' ? 'text-cyan-600 dark:text-cyan-400' :
+                    stat.color === 'blue' ? 'text-blue-600 dark:text-blue-400' :
+                    stat.color === 'green' ? 'text-green-600 dark:text-green-400' :
+                    'text-purple-600 dark:text-purple-400'
                   }`} />
                 </div>
-                <div className={`flex items-center gap-1 text-sm font-medium ${
-                  stat.trend === 'up' ? 'text-green-400' : 'text-red-400'
+                <div className={`flex items-center gap-1 text-sm font-semibold ${
+                  stat.trend === 'up' ? 'text-emerald-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                 }`}>
                   {stat.trend === 'up' ? (
                     <ArrowUpRight className="w-4 h-4" />
@@ -231,8 +231,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
               <div className="space-y-1 relative z-10">
-                <p className="text-3xl font-bold text-white tracking-tight">{stat.value}</p>
-                <p className="text-sm font-medium text-slate-400">{stat.name}</p>
+                <p className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{stat.value}</p>
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.name}</p>
               </div>
             </div>
           ))}
@@ -240,9 +240,9 @@ export default function AdminDashboard() {
       )}
 
       {/* Main Chart */}
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6">
-        <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-cyan-400" /> Platform Growth ({period})
+      <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /> Platform Growth ({period})
         </h2>
         
         {isLoading && !statsData ? (
@@ -253,18 +253,18 @@ export default function AdminDashboard() {
           <div className="h-[400px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-slate-800" vertical={false} />
                 <XAxis 
                   dataKey="date" 
-                  stroke="#94a3b8" 
-                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                  stroke="#64748b" 
+                  tick={{ fill: '#64748b', fontSize: 12 }}
                   tickLine={false}
                   axisLine={false}
                   dy={10}
                 />
                 <YAxis 
-                  stroke="#94a3b8" 
-                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                  stroke="#64748b" 
+                  tick={{ fill: '#64748b', fontSize: 12 }}
                   tickLine={false}
                   axisLine={false}
                   dx={-10}
@@ -283,7 +283,7 @@ export default function AdminDashboard() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="h-[400px] flex items-center justify-center flex-col text-slate-500">
+          <div className="h-[400px] flex items-center justify-center flex-col text-slate-400 dark:text-slate-500">
             <BarChart3 className="w-12 h-12 mb-3 opacity-20" />
             <p>No activity data available for the selected period.</p>
           </div>
@@ -294,9 +294,9 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Breakdown Bar Chart */}
-        <div className="lg:col-span-2 bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-cyan-400" /> Platform Breakdowns
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+            <Activity className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /> Platform Breakdowns
           </h2>
           
           {isLoading && !statsData ? (
@@ -307,18 +307,18 @@ export default function AdminDashboard() {
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={breakdownData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-slate-800" vertical={false} />
                   <XAxis 
                     dataKey="name" 
-                    stroke="#94a3b8" 
-                    tick={{ fill: '#94a3b8', fontSize: 12, color: '#94a3b8' }}
+                    stroke="#64748b" 
+                    tick={{ fill: '#64748b', fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     dy={10}
                   />
                   <YAxis 
-                    stroke="#94a3b8" 
-                    tick={{ fill: '#94a3b8', fontSize: 12, color: '#94a3b8' }}
+                    stroke="#64748b" 
+                    tick={{ fill: '#64748b', fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     dx={-10}
@@ -327,7 +327,7 @@ export default function AdminDashboard() {
                     contentStyle={{ backgroundColor: '#0f172a', borderColor: '#1e293b', borderRadius: '0.75rem', color: '#f8fafc' }}
                     itemStyle={{ fontSize: '14px', fontWeight: 500, color: '#f8fafc' }}
                     labelStyle={{ color: '#94a3b8', marginBottom: '8px' }}
-                    cursor={{fill: '#1e293b', opacity: 0.4}}
+                    cursor={{ fill: '#cbd5e1', opacity: 0.2 }}
                   />
                   <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                     {breakdownData.map((entry, index) => (
@@ -338,7 +338,7 @@ export default function AdminDashboard() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="h-[300px] flex items-center justify-center flex-col text-slate-500">
+            <div className="h-[300px] flex items-center justify-center flex-col text-slate-400 dark:text-slate-500">
               <Activity className="w-12 h-12 mb-3 opacity-20" />
               <p>No breakdown data available.</p>
             </div>
@@ -346,9 +346,9 @@ export default function AdminDashboard() {
         </div>
 
         {/* Top Jobs */}
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6">
+        <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-white">Top Jobs by Applications</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Top Jobs by Applications</h2>
           </div>
           {isLoading ? (
             <div className="h-48 flex items-center justify-center">
@@ -359,45 +359,45 @@ export default function AdminDashboard() {
               {statsData.top_jobs_by_applications.map((job) => (
                 <div 
                   key={job.job_id}
-                  className="flex items-center gap-4 p-4 rounded-xl bg-slate-800/30 border border-slate-800"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800"
                 >
-                  <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                  <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                       {job.title}
                     </p>
-                    <p className="text-xs text-slate-400 truncate mt-0.5">ID: {job.job_id.substring(0, 8)}...</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">ID: {job.job_id.substring(0, 8)}...</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-bold text-cyan-400">{job.count}</p>
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Applicants</p>
+                    <p className="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">{job.count}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider font-semibold">Applicants</p>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-slate-500 text-sm text-center py-8">No applications data available.</p>
+            <p className="text-slate-400 dark:text-slate-500 text-sm text-center py-8">No applications data available.</p>
           )}
         </div>
       </div>
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-xl font-semibold text-white mb-6">Quick Actions</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Quick Actions</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickActions.map((action) => (
             <a
               key={action.name}
               href={action.href}
-              className="group bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-5 hover:border-slate-700 hover:bg-slate-800/80 transition-all duration-300"
+              className="group bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all duration-300 shadow-xs"
             >
-              <div className={`p-3 rounded-xl bg-gradient-to-br ${action.color} mb-3 shadow-lg inline-block group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`p-3 rounded-xl bg-gradient-to-br ${action.color} mb-3 shadow-md inline-block group-hover:scale-110 transition-transform duration-300`}>
                 <action.icon className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-base font-semibold text-white mb-1 group-hover:text-cyan-400 transition-colors">{action.name}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{action.description}</p>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{action.name}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{action.description}</p>
             </a>
           ))}
         </div>

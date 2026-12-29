@@ -173,12 +173,12 @@ export default function AdminApplicationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">Applications Management</h1>
-          <p className="text-slate-400">Monitor and review candidate job applications platform-wide</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-1">Applications Management</h1>
+          <p className="text-slate-500 dark:text-slate-400">Monitor and review candidate job applications platform-wide</p>
         </div>
         <button 
           onClick={() => fetchApplications()}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all font-medium self-start sm:self-center cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-all font-medium self-start sm:self-center cursor-pointer shadow-sm"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
           Refresh Data
@@ -190,51 +190,51 @@ export default function AdminApplicationsPage() {
         {statsMetrics.map((stat, i) => (
           <div 
             key={i}
-            className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 relative overflow-hidden group hover:border-slate-700 transition-all duration-300"
+            className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 relative overflow-hidden group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-medium text-slate-400">{stat.name}</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.name}</span>
               <div className={`p-2.5 rounded-xl bg-gradient-to-br ${
-                stat.color === 'cyan' ? 'from-cyan-500/20 to-blue-500/20 text-cyan-400' :
-                stat.color === 'blue' ? 'from-blue-500/20 to-indigo-500/20 text-blue-400' :
-                stat.color === 'pink' ? 'from-pink-500/20 to-rose-500/20 text-pink-400' :
-                'from-emerald-500/20 to-green-500/20 text-emerald-400'
+                stat.color === 'cyan' ? 'from-cyan-500/20 to-blue-500/20 text-cyan-600 dark:text-cyan-400' :
+                stat.color === 'blue' ? 'from-blue-500/20 to-indigo-500/20 text-blue-600 dark:text-blue-400' :
+                stat.color === 'pink' ? 'from-pink-500/20 to-rose-500/20 text-pink-600 dark:text-pink-400' :
+                'from-emerald-500/20 to-green-500/20 text-emerald-600 dark:text-emerald-400'
               }`}>
                 <stat.icon className="w-5 h-5" />
               </div>
             </div>
-            <p className="text-3xl font-extrabold text-white tracking-tight">{stat.value}</p>
+            <p className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{stat.value}</p>
           </div>
         ))}
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between">
+      <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between shadow-sm">
         <div className="flex flex-1 flex-col sm:flex-row gap-4">
           <div className="relative flex-1 max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-slate-500" />
+              <Search className="h-4 w-4 text-slate-400 dark:text-slate-500" />
             </div>
             <input
               type="text"
               placeholder="Search by candidate name, job title, or company..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="block w-full pl-10 pr-3 py-2.5 border border-slate-800 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 sm:text-sm transition-all"
+              className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 sm:text-sm transition-all"
             />
           </div>
           <div className="relative w-full sm:w-56">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="block w-full pl-3 pr-10 py-2.5 border border-slate-800 rounded-xl bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:text-sm appearance-none transition-all"
+              className="block w-full pl-3 pr-10 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:text-sm appearance-none transition-all"
             >
-              <option value="all">All Applications</option>
-              <option value="pending">Pending</option>
-              <option value="submitted">Submitted</option>
-              <option value="matched">Matched</option>
-              <option value="approved">Approved / Selected</option>
-              <option value="rejected">Rejected</option>
+              <option value="all" className="bg-white dark:bg-slate-950">All Applications</option>
+              <option value="pending" className="bg-white dark:bg-slate-950">Pending</option>
+              <option value="submitted" className="bg-white dark:bg-slate-950">Submitted</option>
+              <option value="matched" className="bg-white dark:bg-slate-950">Matched</option>
+              <option value="approved" className="bg-white dark:bg-slate-950">Approved / Selected</option>
+              <option value="rejected" className="bg-white dark:bg-slate-950">Rejected</option>
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-slate-400">
               <Filter className="h-4 w-4" />
@@ -244,18 +244,18 @@ export default function AdminApplicationsPage() {
       </div>
 
       {/* Applications Table Card */}
-      <div className="bg-slate-900/30 backdrop-blur-xl border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-slate-900/30 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="space-y-4 p-6">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-16 bg-slate-900/50 rounded-xl animate-pulse"></div>
+              <div key={i} className="h-16 bg-slate-100 dark:bg-slate-900/50 rounded-xl animate-pulse"></div>
             ))}
           </div>
         ) : filteredApplications.length === 0 ? (
           <div className="p-16 text-center text-slate-400">
-            <FolderOpen className="w-14 h-14 text-slate-700 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-white mb-2">No applications found</h3>
-            <p className="max-w-md mx-auto text-sm text-slate-400">
+            <FolderOpen className="w-14 h-14 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">No applications found</h3>
+            <p className="max-w-md mx-auto text-sm text-slate-500 dark:text-slate-400">
               No seeker application documents matched your current parameters. Try clearing the search or resetting the status dropdown.
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function AdminApplicationsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-950/40 border-b border-slate-800/80 text-slate-400 text-xs uppercase tracking-wider font-semibold">
+                <tr className="bg-slate-50/80 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800/80 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold">
                   <th className="px-6 py-4">Candidate Details</th>
                   <th className="px-6 py-4">Job & Company</th>
                   <th className="px-6 py-4">Status</th>
@@ -272,7 +272,7 @@ export default function AdminApplicationsPage() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/40 bg-slate-950/10">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40 bg-white/40 dark:bg-slate-950/10">
                 {filteredApplications.map((app) => {
                   const candidateName = getSeekerName(app.job_seeker_id);
                   const candidateEmail = getSeekerEmail(app.job_seeker_id);
@@ -280,14 +280,14 @@ export default function AdminApplicationsPage() {
                   const companyName = getEmployerName(app.employer_id);
 
                   return (
-                    <tr key={app._id} className="hover:bg-slate-900/40 transition-colors group">
+                    <tr key={app._id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-slate-850 border border-slate-700 flex items-center justify-center shrink-0">
-                            <User className="w-4 h-4 text-slate-400" />
+                          <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                            <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                           </div>
                           <div>
-                            <div className="font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                            <div className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                               {candidateName}
                             </div>
                             <div className="text-xs text-slate-500 mt-0.5">{candidateEmail}</div>
@@ -295,9 +295,9 @@ export default function AdminApplicationsPage() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-sm font-semibold text-white">{jobTitle}</div>
-                        <div className="text-xs text-slate-400 flex items-center gap-1.5 mt-1">
-                          <Building className="w-3.5 h-3.5 text-slate-500" /> {companyName}
+                        <div className="text-sm font-semibold text-slate-900 dark:text-white">{jobTitle}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-1">
+                          <Building className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" /> {companyName}
                         </div>
                       </td>
                       <td className="px-6 py-4">
@@ -308,23 +308,23 @@ export default function AdminApplicationsPage() {
                       </td>
                       <td className="px-6 py-4">
                         {app.match_id ? (
-                          <span className="text-xs font-mono text-cyan-400 bg-cyan-950/20 border border-cyan-900/30 px-2 py-0.5 rounded">
+                          <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-900/30 px-2 py-0.5 rounded">
                             {app.match_id.substring(0, 10)}...
                           </span>
                         ) : (
-                          <span className="text-xs text-slate-600">Unmatched</span>
+                          <span className="text-xs text-slate-400 dark:text-slate-600">Unmatched</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-xs text-slate-300 flex items-center gap-1.5">
-                          <CalendarDays className="w-3.5 h-3.5 text-slate-500" />
+                        <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                          <CalendarDays className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                           {formatDate(app.created_at)}
                         </div>
                       </td>
                       <td className="px-6 py-4 text-right">
                         <button 
                           onClick={() => setSelectedApplication(app)}
-                          className="px-3 py-1.5 text-xs font-semibold text-cyan-400 hover:text-white bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
+                          className="px-3 py-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-white bg-cyan-50 dark:bg-cyan-500/10 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 border border-cyan-200 dark:border-cyan-500/20 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1"
                         >
                           Review Application
                           <ArrowRight className="w-3 h-3" />
@@ -341,26 +341,26 @@ export default function AdminApplicationsPage() {
 
       {/* Pagination Controls */}
       {pagination.pages > 1 && (
-        <div className="flex items-center justify-between bg-slate-900/40 border border-slate-800 rounded-2xl p-4 mt-6">
-          <div className="text-xs text-slate-400">
-            Showing <span className="font-semibold text-white">{applications.length}</span> of{" "}
-            <span className="font-semibold text-white">{pagination.total}</span> submissions
+        <div className="flex items-center justify-between bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mt-6 shadow-sm">
+          <div className="text-xs text-slate-500 dark:text-slate-400">
+            Showing <span className="font-semibold text-slate-900 dark:text-white">{applications.length}</span> of{" "}
+            <span className="font-semibold text-slate-900 dark:text-white">{pagination.total}</span> submissions
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => handlePageChange(pagination.page - 1)}
               disabled={pagination.page === 1 || isLoading}
-              className="p-2 border border-slate-800 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
+              className="p-2 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs text-slate-300 font-semibold px-2">
+            <span className="text-xs text-slate-700 dark:text-slate-300 font-semibold px-2">
               Page {pagination.page} of {pagination.pages}
             </span>
             <button
               onClick={() => handlePageChange(pagination.page + 1)}
               disabled={pagination.page === pagination.pages || isLoading}
-              className="p-2 border border-slate-800 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
+              className="p-2 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-all cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -438,7 +438,7 @@ function ApplicationDetailModal({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/75 backdrop-blur-md z-[60]"
+        className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-md z-[60]"
         onClick={onClose}
       />
 
@@ -449,16 +449,16 @@ function ApplicationDetailModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 30 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col"
         >
           {/* Header */}
-          <div className="border-b border-slate-800/80 p-6 bg-slate-950/40">
+          <div className="border-b border-slate-200 dark:border-slate-800/80 p-6 bg-slate-50 dark:bg-slate-950/40">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-cyan-400">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-cyan-600 dark:text-cyan-400">
                   Platform Application Audit
                 </span>
-                <h2 className="text-2xl font-bold text-white mt-1">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
                   {getSeekerName(seeker)}
                 </h2>
                 <div className="flex flex-wrap items-center gap-3 mt-3">
@@ -466,7 +466,7 @@ function ApplicationDetailModal({
                     Status: {application.status}
                   </span>
                   {application.match_id && (
-                    <span className="text-xs font-mono text-cyan-400 bg-cyan-950/20 border border-cyan-900/30 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-900/30 px-2.5 py-0.5 rounded-full">
                       Match ID: {application.match_id}
                     </span>
                   )}
@@ -474,7 +474,7 @@ function ApplicationDetailModal({
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-850 hover:border-slate-700 transition-all cursor-pointer"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-850 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -482,37 +482,37 @@ function ApplicationDetailModal({
           </div>
 
           {/* Scrollable Content */}
-          <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-900/10">
+          <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-50/50 dark:bg-slate-900/10">
             {/* Seeker Profile Section */}
-            <div className="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5 space-y-4">
-              <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-2">
-                <User className="w-4 h-4 text-cyan-400" /> Seeker Information
+            <div className="bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 space-y-4 shadow-sm">
+              <h3 className="text-xs uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider flex items-center gap-2">
+                <User className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> Seeker Information
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                   <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Full Name</span>
-                  <span className="text-sm font-bold text-white mt-0.5 block">
+                  <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
                     {getSeekerName(seeker)}
                   </span>
                 </div>
-                <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                   <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Primary Email</span>
-                  <span className="text-sm font-semibold text-slate-300 mt-0.5 block">
+                  <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-0.5 block">
                     {getSeekerEmail(seeker)}
                   </span>
                 </div>
                 {seeker && typeof seeker === "object" && seeker.profile && (
                   <>
-                    <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                    <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                       <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Experience Level</span>
-                      <span className="text-sm font-bold text-white mt-0.5 block capitalize">
+                      <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block capitalize">
                         {seeker.profile.experience_level || "Not set"}
                       </span>
                     </div>
-                    <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                    <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                       <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Phone Number</span>
-                      <span className="text-sm font-bold text-white mt-0.5 block">
+                      <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {seeker.profile.phone || "Not provided"}
                       </span>
                     </div>
@@ -521,9 +521,9 @@ function ApplicationDetailModal({
               </div>
 
               {/* Candidate Bio */}
-              <div className="bg-slate-900/30 border border-slate-850 rounded-xl p-4">
+              <div className="bg-slate-50 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-850 rounded-xl p-4">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block mb-1">Seeker Professional Summary</span>
-                <p className="text-xs text-slate-350 leading-relaxed italic">
+                <p className="text-xs text-slate-600 dark:text-slate-350 leading-relaxed italic">
                   "{candidateBio}"
                 </p>
               </div>
@@ -534,7 +534,7 @@ function ApplicationDetailModal({
                   <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block mb-2">Verified Professional Skills</span>
                   <div className="flex flex-wrap gap-1.5">
                     {candidateSkills.map((skill: string, i: number) => (
-                      <span key={i} className="px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-lg text-xs font-semibold">
+                      <span key={i} className="px-2.5 py-1 bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20 rounded-lg text-xs font-semibold">
                         {skill}
                       </span>
                     ))}
@@ -544,35 +544,35 @@ function ApplicationDetailModal({
             </div>
 
             {/* Position & Employer Section */}
-            <div className="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5 space-y-4">
-              <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-2">
-                <Building className="w-4 h-4 text-cyan-400" /> Position & Employer Details
+            <div className="bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 space-y-4 shadow-sm">
+              <h3 className="text-xs uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider flex items-center gap-2">
+                <Building className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> Position & Employer Details
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                   <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Job Title</span>
-                  <span className="text-sm font-bold text-white mt-0.5 block">
+                  <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
                     {getJobTitle(job)}
                   </span>
                 </div>
-                <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                   <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Hiring Company</span>
-                  <span className="text-sm font-semibold text-cyan-400 mt-0.5 block">
+                  <span className="text-sm font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5 block">
                     {getEmployerName(employer)}
                   </span>
                 </div>
                 {job && typeof job === "object" && (
                   <>
-                    <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                    <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                       <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Location</span>
-                      <span className="text-sm font-semibold text-slate-300 mt-0.5 block">
+                      <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-0.5 block">
                         {getJobLocation(job)} ({job.job_type?.replace("_", " ") || "Full Time"})
                       </span>
                     </div>
-                    <div className="bg-slate-900/50 border border-slate-850/60 rounded-xl p-3.5">
+                    <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-850/60 rounded-xl p-3.5">
                       <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Salary Compensation</span>
-                      <span className="text-sm font-bold text-white mt-0.5 block">
+                      <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {job.salary_min && job.salary_max 
                           ? `$${job.salary_min.toLocaleString()} - $${job.salary_max.toLocaleString()} per annum`
                           : "Undisclosed"}
@@ -584,14 +584,14 @@ function ApplicationDetailModal({
 
               {/* Employer Info details if available */}
               {employer && typeof employer === "object" && employer.profile && (
-                <div className="border-t border-slate-800/60 pt-4">
+                <div className="border-t border-slate-200 dark:border-slate-800/60 pt-4">
                   <div className="flex items-center gap-3">
                     {employer.profile.profile_image_url && (
-                      <img src={employer.profile.profile_image_url} alt="Company Logo" className="w-10 h-10 object-cover rounded-lg border border-slate-800" />
+                      <img src={employer.profile.profile_image_url} alt="Company Logo" className="w-10 h-10 object-cover rounded-lg border border-slate-200 dark:border-slate-800" />
                     )}
                     <div>
                       <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold block">Company Website & Contact</span>
-                      <span className="text-xs text-slate-400 block mt-0.5">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
                         {employer.profile.website_url || "No website"} • Contact: {employer.profile.phone || "No phone"}
                       </span>
                     </div>
@@ -602,20 +602,20 @@ function ApplicationDetailModal({
 
             {/* Match audit stats if available */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 p-4 bg-slate-950/20 border border-slate-850 rounded-xl">
-                <CalendarDays className="w-5 h-5 text-slate-500 shrink-0" />
+              <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-950/20 border border-slate-200 dark:border-slate-850 rounded-xl shadow-sm">
+                <CalendarDays className="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0" />
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Submitted On</p>
-                  <p className="text-sm font-medium text-slate-200 mt-0.5">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200 mt-0.5">
                     {formatDate(application.created_at)}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-4 bg-slate-950/20 border border-slate-850 rounded-xl">
-                <Activity className="w-5 h-5 text-slate-500 shrink-0" />
+              <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-950/20 border border-slate-200 dark:border-slate-850 rounded-xl shadow-sm">
+                <Activity className="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0" />
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Last Processed</p>
-                  <p className="text-sm font-medium text-slate-200 mt-0.5">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200 mt-0.5">
                     {formatDate(application.updated_at)}
                   </p>
                 </div>
@@ -624,14 +624,14 @@ function ApplicationDetailModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="border-t border-slate-800/80 p-6 bg-slate-950/40 flex items-center justify-between flex-wrap gap-4">
+          <div className="border-t border-slate-200 dark:border-slate-800/80 p-6 bg-slate-50 dark:bg-slate-950/40 flex items-center justify-between flex-wrap gap-4">
             <span className="text-xs text-slate-500">
               Audit Code: {application._id}
             </span>
             <div className="flex items-center gap-3">
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer"
+                className="px-5 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
               >
                 Close Audit
               </button>

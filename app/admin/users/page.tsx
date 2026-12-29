@@ -99,13 +99,13 @@ export default function AdminUsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">User Management</h1>
-          <p className="text-slate-400">View and manage all platform users ({totalUsers} total)</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-1">User Management</h1>
+          <p className="text-slate-500 dark:text-slate-400">View and manage all platform users ({totalUsers} total)</p>
         </div>
         <div className="flex items-center gap-3">
           <button 
             onClick={() => fetchUsers()}
-            className="p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+            className="p-2.5 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-sm cursor-pointer"
           >
             <RefreshCw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
@@ -113,30 +113,30 @@ export default function AdminUsersPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between">
+      <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 justify-between shadow-sm">
         <div className="flex flex-1 gap-4">
           <div className="relative flex-1 max-w-xs">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-slate-500" />
+              <Search className="h-4 w-4 text-slate-400 dark:text-slate-500" />
             </div>
             <input
               type="text"
               placeholder="Filter by Job Category..."
               value={params.jobCategory || ""}
               onChange={(e) => setParams(prev => ({ ...prev, jobCategory: e.target.value, page: 1 }))}
-              className="block w-full pl-10 pr-3 py-2 border border-slate-700 rounded-xl bg-slate-800/50 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm transition-all"
+              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm transition-all"
             />
           </div>
           <div className="relative flex-1 max-w-xs">
             <select
               value={params.role || ""}
               onChange={(e) => setParams(prev => ({ ...prev, role: e.target.value, page: 1 }))}
-              className="block w-full pl-3 pr-10 py-2 border border-slate-700 rounded-xl bg-slate-800/50 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm appearance-none transition-all"
+              className="block w-full pl-3 pr-10 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm appearance-none transition-all"
             >
-              <option value="">All Roles</option>
-              <option value="job_seeker">Candidates</option>
-              <option value="employer">Employers</option>
-              <option value="admin">Admins</option>
+              <option value="" className="bg-white dark:bg-slate-800">All Roles</option>
+              <option value="job_seeker" className="bg-white dark:bg-slate-800">Candidates</option>
+              <option value="employer" className="bg-white dark:bg-slate-800">Employers</option>
+              <option value="admin" className="bg-white dark:bg-slate-800">Admins</option>
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-slate-400">
               <Filter className="h-4 w-4" />
@@ -146,12 +146,12 @@ export default function AdminUsersPage() {
             <select
               value={params.experienceLevel || ""}
               onChange={(e) => setParams(prev => ({ ...prev, experienceLevel: e.target.value as any, page: 1 }))}
-              className="block w-full pl-3 pr-10 py-2 border border-slate-700 rounded-xl bg-slate-800/50 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm appearance-none transition-all"
+              className="block w-full pl-3 pr-10 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent sm:text-sm appearance-none transition-all"
             >
-              <option value="">All Experience</option>
-              <option value="entry">Entry Level</option>
-              <option value="mid">Mid Level</option>
-              <option value="senior">Senior Level</option>
+              <option value="" className="bg-white dark:bg-slate-800">All Experience</option>
+              <option value="entry" className="bg-white dark:bg-slate-800">Entry Level</option>
+              <option value="mid" className="bg-white dark:bg-slate-800">Mid Level</option>
+              <option value="senior" className="bg-white dark:bg-slate-800">Senior Level</option>
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-slate-400">
               <Filter className="h-4 w-4" />
@@ -161,27 +161,27 @@ export default function AdminUsersPage() {
       </div>
 
       {/* Users Table */}
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-800/50 border-b border-slate-700/50 text-slate-400 text-sm">
-                <th className="px-6 py-4 font-medium cursor-pointer hover:text-white transition-colors" onClick={() => handleSort('email')}>
-                  <div className="flex items-center gap-2">User <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'email' ? 'text-cyan-400' : ''}`} /></div>
+              <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700/50 text-slate-500 dark:text-slate-400 text-sm">
+                <th className="px-6 py-4 font-medium cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors" onClick={() => handleSort('email')}>
+                  <div className="flex items-center gap-2">User <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'email' ? 'text-cyan-500 dark:text-cyan-400' : ''}`} /></div>
                 </th>
-                <th className="px-6 py-4 font-medium cursor-pointer hover:text-white transition-colors" onClick={() => handleSort('role')}>
-                  <div className="flex items-center gap-2">Role <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'role' ? 'text-cyan-400' : ''}`} /></div>
+                <th className="px-6 py-4 font-medium cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors" onClick={() => handleSort('role')}>
+                  <div className="flex items-center gap-2">Role <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'role' ? 'text-cyan-500 dark:text-cyan-400' : ''}`} /></div>
                 </th>
-                <th className="px-6 py-4 font-medium cursor-pointer hover:text-white transition-colors" onClick={() => handleSort('created_at')}>
-                  <div className="flex items-center gap-2">Date Joined <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'created_at' ? 'text-cyan-400' : ''}`} /></div>
+                <th className="px-6 py-4 font-medium cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors" onClick={() => handleSort('created_at')}>
+                  <div className="flex items-center gap-2">Date Joined <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'created_at' ? 'text-cyan-500 dark:text-cyan-400' : ''}`} /></div>
                 </th>
-                <th className="px-6 py-4 font-medium cursor-pointer hover:text-white transition-colors" onClick={() => handleSort('is_active')}>
-                  <div className="flex items-center gap-2">Status <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'is_active' ? 'text-cyan-400' : ''}`} /></div>
+                <th className="px-6 py-4 font-medium cursor-pointer hover:text-slate-900 dark:hover:text-white transition-colors" onClick={() => handleSort('is_active')}>
+                  <div className="flex items-center gap-2">Status <ArrowUpDown className={`w-3 h-3 ${params.sortBy === 'is_active' ? 'text-cyan-500 dark:text-cyan-400' : ''}`} /></div>
                 </th>
                 <th className="px-6 py-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
               {isLoading && users.length === 0 ? (
                 <tr key="loading">
                   <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
@@ -192,9 +192,9 @@ export default function AdminUsersPage() {
               ) : users.length === 0 ? (
                 <tr key="empty">
                   <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
-                    <Users className="w-12 h-12 text-slate-600 mx-auto mb-3" />
-                    <p className="text-lg font-medium text-white mb-1">No users found</p>
-                    <p>Try adjusting your filters or search query.</p>
+                    <Users className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
+                    <p className="text-lg font-medium text-slate-900 dark:text-white mb-1">No users found</p>
+                    <p className="text-slate-500">Try adjusting your filters or search query.</p>
                   </td>
                 </tr>
               ) : (
@@ -202,20 +202,20 @@ export default function AdminUsersPage() {
                   <tr 
                     key={user._id || `user-${index}`} 
                     onClick={() => setSelectedUser(user)}
-                    className="hover:bg-slate-800/50 transition-colors group cursor-pointer"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         {user.profile?.profile_image_url ? (
-                          <img src={user.profile.profile_image_url} alt="Profile" className="w-10 h-10 rounded-full object-cover border border-slate-600 group-hover:border-cyan-500/50 transition-colors" />
+                          <img src={user.profile.profile_image_url} alt="Profile" className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-600 group-hover:border-cyan-500/50 transition-colors" />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-600 flex items-center justify-center text-white font-medium shrink-0 group-hover:border-cyan-500/50 transition-colors">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-700 dark:text-white font-medium shrink-0 group-hover:border-cyan-500/50 transition-colors">
                             {getFullName(user).charAt(0) || '?'}
                           </div>
                         )}
                         <div>
-                          <div className="font-medium text-white group-hover:text-cyan-400 transition-colors">{getFullName(user)}</div>
-                          <div className="text-sm text-slate-400 flex items-center gap-1 mt-0.5">
+                          <div className="font-medium text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{getFullName(user)}</div>
+                          <div className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                             <Mail className="w-3 h-3" /> {user.email}
                           </div>
                         </div>
@@ -225,25 +225,25 @@ export default function AdminUsersPage() {
                       {getRoleBadge(user.role)}
                     </td>
                     <td className="px-6 py-4">
-                      <div className="text-sm text-slate-300 flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-slate-500" />
+                      <div className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                         {formatDate(user.created_at)}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       {user.is_active ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                           <CheckCircle2 className="w-3 h-3" /> Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20">
                           <XCircle className="w-3 h-3" /> Inactive
                         </span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <button 
-                        className="px-3 py-1.5 text-sm font-medium text-cyan-400 hover:text-white bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 rounded-lg transition-colors"
+                        className="px-3 py-1.5 text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-white bg-cyan-50 dark:bg-cyan-500/10 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 border border-cyan-200 dark:border-cyan-500/20 rounded-lg transition-colors cursor-pointer"
                       >
                         View Profile
                       </button>
@@ -257,15 +257,15 @@ export default function AdminUsersPage() {
 
         {/* Pagination */}
         {!isLoading && totalPages > 0 && (
-          <div className="px-6 py-4 border-t border-slate-800/50 flex items-center justify-between bg-slate-900/30">
-            <div className="text-sm text-slate-400">
-              Showing <span className="text-white font-medium">{(params.page! - 1) * params.limit! + 1}</span> to <span className="text-white font-medium">{Math.min(params.page! * params.limit!, totalUsers)}</span> of <span className="text-white font-medium">{totalUsers}</span> users
+          <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800/50 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/30">
+            <div className="text-sm text-slate-500 dark:text-slate-400">
+              Showing <span className="text-slate-900 dark:text-white font-medium">{(params.page! - 1) * params.limit! + 1}</span> to <span className="text-slate-900 dark:text-white font-medium">{Math.min(params.page! * params.limit!, totalUsers)}</span> of <span className="text-slate-900 dark:text-white font-medium">{totalUsers}</span> users
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setParams(prev => ({ ...prev, page: Math.max(1, (prev.page || 1) - 1) }))}
                 disabled={params.page === 1}
-                className="p-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -281,10 +281,10 @@ export default function AdminUsersPage() {
                     <button
                       key={pageNum}
                       onClick={() => setParams(prev => ({ ...prev, page: pageNum }))}
-                      className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${
+                      className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                         params.page === pageNum
                           ? 'bg-cyan-500 text-white'
-                          : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       {pageNum}
@@ -295,7 +295,7 @@ export default function AdminUsersPage() {
               <button
                 onClick={() => setParams(prev => ({ ...prev, page: Math.min(totalPages, (prev.page || 1) + 1) }))}
                 disabled={params.page === totalPages || totalPages === 0}
-                className="p-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -306,26 +306,26 @@ export default function AdminUsersPage() {
 
       {/* User Details Modal */}
       {selectedUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
             {/* Modal Header */}
-            <div className="flex items-start justify-between p-6 border-b border-slate-800 bg-slate-800/30">
+            <div className="flex items-start justify-between p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
               <div className="flex items-center gap-4">
                 {selectedUser.profile?.profile_image_url ? (
-                  <img src={selectedUser.profile.profile_image_url} alt="Profile" className="w-16 h-16 rounded-full object-cover border-2 border-slate-700" />
+                  <img src={selectedUser.profile.profile_image_url} alt="Profile" className="w-16 h-16 rounded-full object-cover border-2 border-slate-200 dark:border-slate-700" />
                 ) : (
                   <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-2xl text-white font-bold shadow-lg">
                     {getFullName(selectedUser).charAt(0) || '?'}
                   </div>
                 )}
                 <div>
-                  <h2 className="text-2xl font-bold text-white mb-1 flex items-center gap-2">
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                     {getFullName(selectedUser)}
                     {selectedUser.is_email_verified && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
                     )}
                   </h2>
-                  <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
                     <span className="flex items-center gap-1"><Mail className="w-4 h-4" /> {selectedUser.email}</span>
                     {selectedUser.profile?.phone && (
                       <span className="flex items-center gap-1"><Phone className="w-4 h-4" /> {selectedUser.profile.phone}</span>
@@ -338,7 +338,7 @@ export default function AdminUsersPage() {
               </div>
               <button 
                 onClick={() => setSelectedUser(null)}
-                className="p-2 text-slate-400 hover:text-white bg-slate-800/50 hover:bg-slate-700 rounded-lg transition-colors"
+                className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -347,24 +347,24 @@ export default function AdminUsersPage() {
             {/* Modal Body */}
             <div className="p-6 max-h-[60vh] overflow-y-auto space-y-6">
               {/* Status Section */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <div className="flex-1">
                   <div className="text-xs text-slate-500 uppercase font-semibold mb-1">Role</div>
                   <div>{getRoleBadge(selectedUser.role)}</div>
                 </div>
-                <div className="flex-1 border-l border-slate-700 pl-4">
+                <div className="flex-1 border-l border-slate-200 dark:border-slate-700 pl-4">
                   <div className="text-xs text-slate-500 uppercase font-semibold mb-1">Account Status</div>
                   <div>
                     {selectedUser.is_active ? (
-                      <span className="text-emerald-400 font-medium flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> Active</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> Active</span>
                     ) : (
-                      <span className="text-slate-400 font-medium flex items-center gap-1.5"><XCircle className="w-4 h-4" /> Inactive</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5"><XCircle className="w-4 h-4" /> Inactive</span>
                     )}
                   </div>
                 </div>
-                <div className="flex-1 border-l border-slate-700 pl-4">
+                <div className="flex-1 border-l border-slate-200 dark:border-slate-700 pl-4">
                   <div className="text-xs text-slate-500 uppercase font-semibold mb-1">Joined Date</div>
-                  <div className="text-white font-medium flex items-center gap-1.5">
+                  <div className="text-slate-900 dark:text-white font-medium flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-slate-400" />
                     {formatDate(selectedUser.created_at)}
                   </div>
@@ -374,8 +374,8 @@ export default function AdminUsersPage() {
               {/* Bio/Description */}
               {selectedUser.profile?.bio && (
                 <div>
-                  <h3 className="text-sm font-semibold text-white mb-2 uppercase tracking-wider">About</h3>
-                  <div className="p-4 rounded-xl bg-slate-800/30 border border-slate-800 text-slate-300 text-sm whitespace-pre-wrap leading-relaxed">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">About</h3>
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap leading-relaxed">
                     {selectedUser.profile.bio}
                   </div>
                 </div>
@@ -387,31 +387,31 @@ export default function AdminUsersPage() {
                   {/* Left Column */}
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Professional Info</h3>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Professional Info</h3>
                       <ul className="space-y-3 text-sm">
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Job Category</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.job_category || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Job Category</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.job_category || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Experience</span>
-                          <span className="text-white font-medium capitalize">{selectedUser.profile?.experience_level ? `${selectedUser.profile.experience_level} Level (${selectedUser.profile.experience_years} yrs)` : 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Experience</span>
+                          <span className="text-slate-900 dark:text-white font-medium capitalize">{selectedUser.profile?.experience_level ? `${selectedUser.profile.experience_level} Level (${selectedUser.profile.experience_years} yrs)` : 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Status</span>
-                          <span className="text-white font-medium capitalize">{selectedUser.profile?.employment_status?.replace('_', ' ') || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Status</span>
+                          <span className="text-slate-900 dark:text-white font-medium capitalize">{selectedUser.profile?.employment_status?.replace('_', ' ') || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Availability</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.availability || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Availability</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.availability || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Work Preference</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.work_type_preference || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Work Preference</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.work_type_preference || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Salary Range</span>
-                          <span className="text-white font-medium text-right">
+                          <span className="text-slate-500 dark:text-slate-400">Salary Range</span>
+                          <span className="text-slate-900 dark:text-white font-medium text-right">
                             {selectedUser.profile?.preferred_salary_min || selectedUser.profile?.preferred_salary_max 
                               ? `$${selectedUser.profile?.preferred_salary_min?.toLocaleString() || 0} - $${selectedUser.profile?.preferred_salary_max?.toLocaleString() || 'Any'}`
                               : 'Not specified'}
@@ -422,10 +422,10 @@ export default function AdminUsersPage() {
 
                     {selectedUser.profile?.skills && selectedUser.profile.skills.length > 0 && (
                       <div>
-                        <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Skills</h3>
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Skills</h3>
                         <div className="flex flex-wrap gap-2">
                           {selectedUser.profile.skills.map((skill: string, i: number) => (
-                            <span key={i} className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs border border-slate-700">
+                            <span key={i} className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs border border-slate-200 dark:border-slate-700">
                               {skill}
                             </span>
                           ))}
@@ -437,11 +437,11 @@ export default function AdminUsersPage() {
                   {/* Right Column */}
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Education</h3>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Education</h3>
                       {selectedUser.profile?.education_level || selectedUser.profile?.education_field ? (
-                        <div className="bg-slate-800/30 p-3 rounded-xl border border-slate-800">
-                          <div className="text-white font-medium">{selectedUser.profile?.education_field || 'Unspecified Field'}</div>
-                          <div className="text-sm text-slate-400">{selectedUser.profile?.education_level || 'Unspecified Level'}</div>
+                        <div className="bg-slate-50 dark:bg-slate-800/30 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                          <div className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.education_field || 'Unspecified Field'}</div>
+                          <div className="text-sm text-slate-500 dark:text-slate-400">{selectedUser.profile?.education_level || 'Unspecified Level'}</div>
                         </div>
                       ) : (
                         <p className="text-sm text-slate-500 italic">No education provided</p>
@@ -449,9 +449,9 @@ export default function AdminUsersPage() {
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Work Experience</h3>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Work Experience</h3>
                       {selectedUser.profile?.work_experience ? (
-                        <div className="bg-slate-800/30 p-4 rounded-xl border border-slate-800 text-sm text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
+                        <div className="bg-slate-50 dark:bg-slate-800/30 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
                           {selectedUser.profile.work_experience}
                         </div>
                       ) : (
@@ -461,29 +461,29 @@ export default function AdminUsersPage() {
                     
                     {/* Links & Attachments */}
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Attachments & Links</h3>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Attachments & Links</h3>
                       <div className="space-y-2">
                         {selectedUser.profile?.resume_url && (
-                          <a href={selectedUser.profile.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 hover:bg-cyan-500/20 transition-colors">
+                          <a href={selectedUser.profile.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20 transition-colors">
                             <span className="flex items-center gap-2 font-medium text-sm"><LinkIcon className="w-4 h-4" /> Resume / CV</span>
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         )}
                         {selectedUser.profile?.portfolio_url && (
-                          <a href={selectedUser.profile.portfolio_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                          <a href={selectedUser.profile.portfolio_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors">
                             <span className="flex items-center gap-2 font-medium text-sm"><LinkIcon className="w-4 h-4" /> Portfolio</span>
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         )}
                         {selectedUser.profile?.linkedin_url && (
-                          <a href={selectedUser.profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 transition-colors">
+                          <a href={selectedUser.profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 transition-colors">
                             <span className="flex items-center gap-2 font-medium text-sm"><LinkIcon className="w-4 h-4" /> LinkedIn</span>
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         )}
                         {selectedUser.profile?.voice_intro_url && (
-                          <div className="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                            <div className="text-sm font-medium text-slate-300 mb-2">Voice Intro</div>
+                          <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Voice Intro</div>
                             <audio controls className="w-full h-10 rounded-lg">
                               <source src={selectedUser.profile.voice_intro_url} type="audio/mpeg" />
                               Your browser does not support the audio element.
@@ -501,23 +501,23 @@ export default function AdminUsersPage() {
                   {/* Left Column */}
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Company Info</h3>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Company Info</h3>
                       <ul className="space-y-3 text-sm">
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Industry</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.industry || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Industry</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.industry || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Business Name</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.business_name || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Business Name</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.business_name || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">CAC Number</span>
-                          <span className="text-white font-medium font-mono bg-slate-800 px-2 py-0.5 rounded">{selectedUser.profile?.cac_number || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">CAC Number</span>
+                          <span className="text-slate-900 dark:text-white font-medium font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">{selectedUser.profile?.cac_number || 'N/A'}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-slate-400">Timeline</span>
-                          <span className="text-white font-medium capitalize">{selectedUser.profile?.expected_hiring_timeline?.replace('_', ' ') || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Timeline</span>
+                          <span className="text-slate-900 dark:text-white font-medium capitalize">{selectedUser.profile?.expected_hiring_timeline?.replace('_', ' ') || 'N/A'}</span>
                         </li>
                       </ul>
                     </div>
@@ -526,23 +526,23 @@ export default function AdminUsersPage() {
                   {/* Right Column */}
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Contact Person</h3>
-                      <div className="bg-slate-800/30 p-4 rounded-xl border border-slate-800 space-y-2 text-sm">
-                        <div className="flex justify-between border-b border-slate-800/50 pb-2">
-                          <span className="text-slate-400">Name</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.contact_person_name || 'N/A'}</span>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Contact Person</h3>
+                      <div className="bg-slate-50 dark:bg-slate-800/30 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+                        <div className="flex justify-between border-b border-slate-200 dark:border-slate-800/50 pb-2">
+                          <span className="text-slate-500 dark:text-slate-400">Name</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.contact_person_name || 'N/A'}</span>
                         </div>
                         <div className="flex justify-between pt-1">
-                          <span className="text-slate-400">Role</span>
-                          <span className="text-white font-medium">{selectedUser.profile?.contact_person_role || 'N/A'}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Role</span>
+                          <span className="text-slate-900 dark:text-white font-medium">{selectedUser.profile?.contact_person_role || 'N/A'}</span>
                         </div>
                       </div>
                     </div>
                     
                     {selectedUser.profile?.website_url && (
                       <div>
-                        <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider border-b border-slate-800 pb-2">Links</h3>
-                        <a href={selectedUser.profile.website_url.startsWith('http') ? selectedUser.profile.website_url : `https://${selectedUser.profile.website_url}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-2">Links</h3>
+                        <a href={selectedUser.profile.website_url.startsWith('http') ? selectedUser.profile.website_url : `https://${selectedUser.profile.website_url}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors">
                           <span className="flex items-center gap-2 font-medium text-sm"><LinkIcon className="w-4 h-4" /> Company Website</span>
                           <ExternalLink className="w-4 h-4" />
                         </a>
@@ -554,10 +554,10 @@ export default function AdminUsersPage() {
             </div>
             
             {/* Modal Footer */}
-            <div className="p-6 border-t border-slate-800 bg-slate-900 flex justify-end gap-3">
+            <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-end gap-3">
               <button 
                 onClick={() => setSelectedUser(null)}
-                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors font-medium"
+                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium cursor-pointer"
               >
                 Close
               </button>
